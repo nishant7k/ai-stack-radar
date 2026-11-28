@@ -99,7 +99,10 @@ g.blip[data-id],.it{transition:transform .2s ease,opacity .25s,filter .25s}
 #tip h4{font-size:16px;color:#fff;margin-bottom:3px}
 #tip .k{font-size:10.5px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:6px}
 #tip .m{margin-top:9px;color:var(--mut);font-size:12px}
-#tip a{color:#93c5fd;display:inline-block;margin-top:9px;font-weight:600}
+#tip .act{display:flex;gap:14px;align-items:center;margin-top:10px}
+#tip a{color:#93c5fd;font-weight:600}
+#tip button{font:inherit;font-size:12.5px;font-weight:600;color:var(--mut);background:rgba(255,255,255,.06);border:1px solid var(--line2);border-radius:8px;padding:4px 10px;cursor:pointer}
+#tip button:hover{color:#fff;border-color:rgba(255,255,255,.3)}
 @media (max-width:1150px){
   .main{grid-template-columns:1fr 1fr}
   .radar{grid-column:1/-1;order:-1}
@@ -288,7 +291,7 @@ function render(D, M) {
     const t = byTool[id]; if (!t) return; const c = byId[t.category], m = M[t.id] || {};
     const stats = [m.stars != null && `★ ${fmt(m.stars)} GitHub stars`, m.downloads_week != null && `⬇ ${fmt(m.downloads_week)} downloads/week`].filter(Boolean).join(" · ");
     const st = {new: "New this edition", up: "Moved in", down: "Moved out"}[t.status];
-    tip.innerHTML = `<div class="k" style="color:${c.color}">${t.n} · ${esc(c.name)} · ${D.rings[t.ring].name}${st ? " · " + st : ""}</div><h4>${esc(t.name)}</h4><div>${esc(t.description)}</div>${stats ? `<div class="m">${stats}</div>` : ""}${t.url ? `<a href="${t.url}" target="_blank" rel="noopener">Open ↗</a>` : ""}`;
+    tip.innerHTML = `<div class="k" style="color:${c.color}">${t.n} · ${esc(c.name)} · ${D.rings[t.ring].name}${st ? " · " + st : ""}</div><h4>${esc(t.name)}</h4><div>${esc(t.description)}</div>${stats ? `<div class="m">${stats}</div>` : ""}<div class="act">${t.url ? `<a href="${t.url}" target="_blank" rel="noopener">Open ↗</a>` : ""}<button type="button" data-copy="${t.id}">Copy link</button></div>`;
     tip.style.display = "block"; anchorY = scrollY;
     const r = tip.getBoundingClientRect();
     let x = ev.clientX + 14, y = ev.clientY + 14;
@@ -296,8 +299,10 @@ function render(D, M) {
     if (y + r.height > innerHeight - 8) y = ev.clientY - r.height - 14;
     tip.style.left = Math.max(8, x) + "px"; tip.style.top = Math.max(8, y) + "px";
   };
-  // focus: hovering/clicking a tool (list or radar) spotlights it everywhere and blurs the rest
-  let pinned = null;
+  // focus: a tool under the pointer (list or radar) is spotlighted everywhere and the rest blur.
+  // Mouse: pure hover; leaving clears it (the card stays while the pointer is on it).
+  // Touch: tap to select, tap elsewhere or scroll to clear. A #tool link opens selected.
+  let pinned = null, hideT = 0;
   const focus = id => {
     document.body.classList.toggle("focus", !!id);
     document.querySelectorAll(".hot").forEach(x => x.classList.remove("hot"));
@@ -308,17 +313,28 @@ function render(D, M) {
     });
   };
   const setHash = id => history.replaceState(null, "", id ? "#" + id : location.pathname + location.search);
+  const clearAll = () => { clearTimeout(hideT); tip.style.display = "none"; pinned = null; focus(null); if (location.hash) setHash(null); };
+  const later = () => { clearTimeout(hideT); hideT = setTimeout(clearAll, 220); };
   document.querySelectorAll("[data-id]").forEach(el => {
-    el.addEventListener("mouseenter", e => { show(el.dataset.id, e); focus(el.dataset.id); });
+    el.addEventListener("pointerenter", e => { if (e.pointerType !== "mouse") return; clearTimeout(hideT); pinned = null; show(el.dataset.id, e); focus(el.dataset.id); });
+    el.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") later(); });
     el.addEventListener("click", e => {
-      e.stopPropagation(); const id = el.dataset.id;
-      pinned = pinned === id ? null : id; focus(pinned); setHash(pinned);
-      if (pinned) show(id, e); else tip.style.display = "none";
+      e.stopPropagation(); if (e.pointerType === "mouse") return;
+      const id = el.dataset.id;
+      if (pinned === id) return clearAll();
+      pinned = id; focus(id); show(id, e);
     });
-    el.addEventListener("mouseleave", () => { if (matchMedia("(hover:hover)").matches) { focus(pinned); if (!pinned) tip.style.display = "none"; } });
   });
-  document.addEventListener("click", e => { if (tip.contains(e.target)) return; tip.style.display = "none"; pinned = null; focus(null); setHash(null); });
-  // shared link: #tool-id opens with that tool spotlighted
+  tip.addEventListener("pointerenter", () => clearTimeout(hideT));
+  tip.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") later(); });
+  tip.addEventListener("click", e => {
+    const b = e.target.closest("[data-copy]"); if (!b) return;
+    const url = location.origin + location.pathname + "#" + b.dataset.copy;
+    const done = () => { b.textContent = "Link copied ✓"; };
+    (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(done, () => { prompt("Copy this link:", url); });
+  });
+  document.addEventListener("click", e => { if (!tip.contains(e.target)) clearAll(); });
+  // shared link: #tool-id opens with that tool spotlighted until the visitor moves on
   const openHash = () => {
     const id = decodeURIComponent(location.hash.slice(1)); if (!byTool[id]) return;
     pinned = id; focus(id);
@@ -329,7 +345,6 @@ function render(D, M) {
   if (location.hash) setTimeout(openHash, MOTION ? 1900 : 0);
   window.addEventListener("hashchange", openHash);
   // scrolling away (or Esc) clears the selection so nothing floats over the page
-  const clearAll = () => { tip.style.display = "none"; if (pinned || document.body.classList.contains("focus")) { pinned = null; focus(null); setHash(null); } };
   addEventListener("scroll", () => { if (!autoScroll && Math.abs(scrollY - anchorY) > 40) clearAll(); }, {passive: true});
   addEventListener("keydown", e => { if (e.key === "Escape") clearAll(); });
 
