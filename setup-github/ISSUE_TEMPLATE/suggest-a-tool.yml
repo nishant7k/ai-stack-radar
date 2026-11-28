@@ -1,0 +1,44 @@
+name: Suggest a tool or a ring change
+description: Propose a tool for the radar, or argue that one should move ring
+labels: ["suggestion"]
+body:
+  - type: input
+    id: tool
+    attributes:
+      label: Tool name
+      placeholder: e.g. Mastra
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Agent frameworks
+        - RAG & vector stores
+        - Observability & evals
+        - Protocols & standards
+        - Models, serving & gateways
+        - Runtime, memory & sandboxes
+        - Guardrails & security
+        - Low-code & builders
+    validations:
+      required: true
+  - type: dropdown
+    id: ring
+    attributes:
+      label: Suggested ring
+      options: [Mainstream, Rising, Emerging]
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link (repo or homepage)
+  - type: textarea
+    id: why
+    attributes:
+      label: Why?
+      description: Production experience, adoption signals, links.
+    validations:
+      required: true

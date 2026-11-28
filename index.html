@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Engineering Tech Radar · Nishant Kumar</title>
+<meta name="description" content="An opinionated, weekly-updated tech radar of the AI agent stack: frameworks, RAG, observability, protocols, serving, runtime, guardrails and low-code builders.">
+<meta property="og:title" content="AI Engineering Tech Radar">
+<meta property="og:description" content="89 tools across 8 layers of the AI agent stack, from mainstream to emerging. Updated weekly.">
+<meta property="og:image" content="assets/ai-stack-radar.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f4f6fb;--card:#fff;--soft:#f8fafc;--line:#e2e8f0;--ink:#0f172a;--mut:#475569;--dim:#64748b}
+body{background:var(--bg);font-family:Inter,'Noto Color Emoji',system-ui,sans-serif;color:var(--ink);padding:28px 28px 0;max-width:1680px;margin:0 auto}
+a{color:inherit}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 28px;margin-bottom:20px}
+.lbl{font-size:13px;font-weight:700;letter-spacing:2.2px;text-transform:uppercase;color:var(--dim);margin-bottom:12px}
+h1{font-size:clamp(28px,3.4vw,46px);font-weight:800;line-height:1.08;letter-spacing:-.5px}
+h1 span{background:linear-gradient(90deg,#0d9488,#2563eb,#7c3aed,#db2777);-webkit-background-clip:text;background-clip:text;color:transparent}
+.row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-top:10px}
+.row p{font-size:18px;color:var(--mut);line-height:1.5;max-width:820px;flex:1 1 420px}
+.rings{display:flex;gap:12px;flex-wrap:wrap}
+.ring{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:12px 16px;width:215px}
+.ring b{font-size:15px;display:flex;align-items:center;gap:8px}
+.ring b i{width:14px;height:14px;border-radius:50%;display:inline-block;border:1px solid #cbd5e1}
+.ring span{font-size:12.5px;color:var(--mut);display:block;margin-top:4px;line-height:1.4}
+.controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.controls input{flex:0 1 300px;font:inherit;font-size:15px;padding:10px 14px;border-radius:12px;border:1px solid #cbd5e1;background:var(--soft)}
+.chip{font:inherit;font-size:13px;font-weight:600;padding:7px 12px;border-radius:20px;border:1.5px solid;background:#fff;cursor:pointer}
+.chip.on{color:#fff!important}
+.meta{margin-left:auto;font-size:13px;color:var(--dim)}
+.marks{font-size:12.5px;color:var(--mut);display:flex;gap:14px;align-items:center}
+.main{display:grid;grid-template-columns:305px 1fr 305px;gap:14px;align-items:start}
+.leg{display:flex;flex-direction:column;gap:14px}
+.cat{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:13px 15px;border-top:4px solid;transition:opacity .2s}
+.cat h3{font-size:16px;font-weight:800;margin-bottom:2px}
+.cat .d{font-size:12px;color:var(--dim);margin-bottom:7px}
+.rg{display:flex;gap:6px;font-size:12.5px;line-height:1.55;margin-top:3px}
+.rg .t{flex:0 0 66px;font-size:10px;font-weight:800;letter-spacing:1px;color:var(--dim);padding-top:3px}
+.it{cursor:pointer;white-space:nowrap;margin-right:7px;display:inline-block;transition:opacity .2s}
+.it em{font-style:normal;font-weight:800;margin-right:3px}
+.it sup{font-size:9px;font-weight:800;margin-left:2px}
+.radar{display:flex;justify-content:center}
+.radar svg{width:100%;max-width:840px;height:auto}
+.blip{cursor:pointer;transition:opacity .2s}
+.dim{opacity:.15}
+.shifts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.sh{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px}
+.sh .ic{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:21px;margin-bottom:10px;border:2px solid}
+.sh b{font-size:15px;display:block;margin-bottom:5px}
+.sh span{font-size:13px;color:var(--mut);line-height:1.45}
+.footer{margin:0 -28px;padding:20px 28px;background:#0f172a;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:14px;color:#94a3b8}
+.footer b{color:#fff}.footer a{color:#cbd5e1}
+.footer .tag{font-weight:700;background:linear-gradient(90deg,#2dd4bf,#60a5fa,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:15px}
+#tip{position:fixed;z-index:10;max-width:320px;background:#0f172a;color:#e2e8f0;border-radius:12px;padding:14px 16px;font-size:13px;line-height:1.5;box-shadow:0 10px 30px rgba(15,23,42,.3);display:none}
+#tip h4{font-size:16px;color:#fff;margin-bottom:2px}
+#tip .k{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
+#tip .m{margin-top:8px;color:#94a3b8;font-size:12px}
+#tip a{color:#93c5fd;display:inline-block;margin-top:8px;font-weight:600}
+@media (max-width:1150px){
+  .main{grid-template-columns:1fr 1fr}
+  .radar{grid-column:1/-1;order:-1}
+}
+@media (max-width:700px){
+  #chips{flex-wrap:nowrap!important;overflow-x:auto;width:100%;padding-bottom:4px}.chip{white-space:nowrap}
+  body{padding:14px 14px 0}.panel{padding:18px}.main{grid-template-columns:1fr}
+  .footer{margin:0 -14px}
+}
+/* export mode: fixed 1600px canvas for the LinkedIn PNG */
+body.export{width:1600px;max-width:none;padding:36px 36px 0}
+body.export .controls{display:none}
+body.export .footer{margin:0 -36px;padding:20px 36px}
+</style>
+</head>
+<body>
+<div class="panel">
+  <div class="lbl" id="kicker">AI engineering tech radar</div>
+  <h1>The AI agent stack is more than LangChain.<br><span>Here's what's out there, by category.</span></h1>
+  <div class="row">
+    <p>Eight layers of the modern AI stack. Inner rings hold the proven tools, outer rings the ones gaining ground. Each layer solves a different problem, and most production systems use something from every one.</p>
+    <div class="rings" id="rings"></div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="controls">
+    <input id="q" type="search" placeholder="Search tools, e.g. MCP, vector, evals…" aria-label="Search tools">
+    <div id="chips" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+    <div class="marks"><span>◉ new</span><span>▲ moved in</span><span>▼ moved out</span></div>
+  </div>
+  <div class="main">
+    <div class="leg" id="L"></div>
+    <div class="radar"><svg id="R" viewBox="0 0 840 840" role="img" aria-label="Radar chart of AI tools"></svg></div>
+    <div class="leg" id="Rt"></div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="lbl">Shifts shaping the stack</div>
+  <div class="shifts" id="shifts"></div>
+</div>
+
+<div class="footer">
+  <div id="credit"></div>
+  <div class="tag">Build · Orchestrate · Observe · Secure</div>
+</div>
+<div id="tip"></div>
+
+<script>
+const EXPORT = new URLSearchParams(location.search).has("export");
+if (EXPORT) document.body.classList.add("export");
+const RING_FILL = ["#e2e8f0", "#eef2f7", "#f8fafc"];
+const RING_NAMES = ["MAINSTREAM", "RISING", "EMERGING"];
+const fmt = n => n == null ? null : n >= 1e6 ? (n/1e6).toFixed(1).replace(/\.0$/,"")+"M" : n >= 1e3 ? (n/1e3).toFixed(1).replace(/\.0$/,"")+"k" : String(n);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+async function load() {
+  const data = await (await fetch("data/radar.json", {cache: "no-cache"})).json();
+  let metrics = {};
+  try { metrics = (await (await fetch("data/metrics/latest.json", {cache: "no-cache"})).json()).tools || {}; } catch (e) {}
+  render(data, metrics);
+}
+
+function render(D, M) {
+  const cats = D.categories, byId = Object.fromEntries(cats.map(c => [c.id, c]));
+  // number tools: category order, then ring, then file order
+  const tools = D.tools.map((t, i) => ({...t, _i: i}))
+    .sort((a, b) => cats.findIndex(c => c.id === a.category) - cats.findIndex(c => c.id === b.category) || a.ring - b.ring || a._i - b._i);
+  tools.forEach((t, i) => t.n = i + 1);
+
+  if (!EXPORT) document.getElementById("kicker").textContent = `AI engineering tech radar · updated ${new Date(D.updated).toLocaleDateString("en-GB", {day:"numeric", month:"short", year:"numeric"})}`;
+  document.getElementById("rings").innerHTML = D.rings.map((r, i) =>
+    `<div class="ring"><b><i style="background:${RING_FILL[i]}"></i>${esc(r.name)} · ${["centre","middle","outer"][i]}</b><span>${esc(r.description)}</span></div>`).join("");
+  document.getElementById("shifts").innerHTML = (D.shifts || []).map(s =>
+    `<div class="sh"><div class="ic" style="border-color:${s.color};background:${s.color}1a">${s.icon}</div><b style="color:${s.color}">${esc(s.title)}</b><span>${esc(s.text)}</span></div>`).join("");
+  document.getElementById("credit").innerHTML =
+    `<b>${esc(D.author)}</b> · Technical Architect · <a href="${D.links.linkedin}">linkedin/nishant7k</a> · <a href="${D.links.newsletter}">nishant.beehiiv.com</a> · ${tools.length} tools · Ring placement is the author's view, ${new Date(D.updated).toLocaleDateString("en-GB",{month:"short",year:"numeric"})}, and not exhaustive · <a href="${D.links.github}">Suggest a tool</a>`;
+
+  const mark = t => t.status === "new" ? "◉" : t.status === "up" ? "▲" : t.status === "down" ? "▼" : "";
+  // legends
+  const L = document.getElementById("L"), Rt = document.getElementById("Rt");
+  L.innerHTML = Rt.innerHTML = "";
+  cats.forEach((c, ci) => {
+    const rows = [0, 1, 2].map(r => {
+      const items = tools.filter(t => t.category === c.id && t.ring === r);
+      if (!items.length) return "";
+      return `<div class="rg"><div class="t">${RING_NAMES[r]}</div><div class="l">${items.map(t =>
+        `<span class="it" data-id="${t.id}"><em style="color:${c.color}">${t.n}</em>${esc(t.name)}${mark(t) ? `<sup style="color:${c.color}">${mark(t)}</sup>` : ""}</span>`).join("")}</div></div>`;
+    }).join("");
+    (ci < 4 ? L : Rt).insertAdjacentHTML("beforeend",
+      `<div class="cat" data-cat="${c.id}" style="border-top-color:${c.color}"><h3 style="color:${c.color}">${c.icon} ${esc(c.name)}</h3><div class="d">${esc(c.description)}</div>${rows}</div>`);
+  });
+
+  // radar
+  const cx = 420, cy = 420, RR = [0, 140, 265, 375], W = Math.PI / 4;
+  const P = (r, a) => [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+  const segA = i => i < 4 ? [-Math.PI/2 - (i+1)*W, -Math.PI/2 - i*W] : [-Math.PI/2 + (i-4)*W, -Math.PI/2 + (i-3)*W];
+  let s = "";
+  [[375, RING_FILL[2]], [265, RING_FILL[1]], [140, RING_FILL[0]]].forEach(([r, f]) => s += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${f}" stroke="#cbd5e1" stroke-width="1.5"/>`);
+  cats.forEach((c, i) => {
+    const [a0, a1] = segA(i), [x0, y0] = P(375, a0), [x1, y1] = P(375, a1);
+    s += `<path d="M${cx},${cy} L${x0},${y0} A375,375 0 0,1 ${x1},${y1} Z" fill="${c.color}" fill-opacity="0.07"/>`;
+    s += `<line x1="${cx}" y1="${cy}" x2="${x0}" y2="${y0}" stroke="#fff" stroke-width="5"/>`;
+    const [lx, ly] = P(398, (a0 + a1) / 2);
+    s += `<g class="blip" data-cat="${c.id}"><circle cx="${lx}" cy="${ly}" r="17" fill="#fff" stroke="${c.color}" stroke-width="2"/><text x="${lx}" y="${ly + 6}" text-anchor="middle" font-size="16">${c.icon}</text></g>`;
+    [0, 1, 2].forEach(ri => {
+      const arr = tools.filter(t => t.category === c.id && t.ring === ri);
+      if (!arr.length) return;
+      const rin = RR[ri] + (ri === 0 ? 40 : 20), rout = RR[ri + 1] - 20, pad = 0.07;
+      const rows = []; for (let r = rout; r >= rin - 0.1; r -= 36) rows.push(r);
+      const cap = rows.map(r => Math.max(1, Math.floor(r * ((a1 - a0) - 2 * pad) / 30)));
+      const cnt = rows.map(() => 0);
+      for (let left = arr.length; left > 0; left--) {
+        let best = -1, bv = -1;
+        rows.forEach((r, j) => { const v = (cap[j] - cnt[j]) / cap[j]; if (cnt[j] < cap[j] && v > bv) { bv = v; best = j; } });
+        if (best < 0) best = 0; cnt[best]++;
+      }
+      let idx = 0;
+      rows.forEach((r, j) => { for (let q = 0; q < cnt[j]; q++) {
+        const t = arr[idx++], span = (a1 - a0) - 2 * pad;
+        const [x, y] = P(r, a0 + pad + span * (q + 0.5) / cnt[j] + (j % 2 ? 0.02 : 0));
+        const halo = t.status === "new" ? `<circle cx="${x}" cy="${y}" r="17" fill="none" stroke="${c.color}" stroke-width="2"/>` : "";
+        const arrow = t.status === "up" ? `<text x="${x + 12}" y="${y - 9}" font-size="11" fill="${c.color}">▲</text>` : t.status === "down" ? `<text x="${x + 12}" y="${y - 9}" font-size="11" fill="${c.color}">▼</text>` : "";
+        s += `<g class="blip" data-id="${t.id}">${halo}<circle cx="${x}" cy="${y}" r="13" fill="${c.color}" stroke="#fff" stroke-width="2"/><text x="${x}" y="${y + 4.2}" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">${t.n}</text>${arrow}</g>`;
+      }});
+    });
+  });
+  document.getElementById("R").innerHTML = s;
+  if (EXPORT) { document.body.dataset.ready = "1"; return; }
+
+  // tooltip
+  const tip = document.getElementById("tip"), byTool = Object.fromEntries(tools.map(t => [t.id, t]));
+  const show = (id, ev) => {
+    const t = byTool[id]; if (!t) return; const c = byId[t.category], m = M[t.id] || {};
+    const stats = [m.stars != null && `★ ${fmt(m.stars)} GitHub stars`, m.downloads_week != null && `⬇ ${fmt(m.downloads_week)} downloads/week`].filter(Boolean).join(" · ");
+    const st = {new: "New this edition", up: "Moved in", down: "Moved out"}[t.status];
+    tip.innerHTML = `<div class="k" style="color:${c.color}">${t.n} · ${esc(c.name)} · ${D.rings[t.ring].name}${st ? " · " + st : ""}</div><h4>${esc(t.name)}</h4><div>${esc(t.description)}</div>${stats ? `<div class="m">${stats}</div>` : ""}${t.url ? `<a href="${t.url}" target="_blank" rel="noopener">Open ↗</a>` : ""}`;
+    tip.style.display = "block";
+    const r = tip.getBoundingClientRect();
+    let x = ev.clientX + 14, y = ev.clientY + 14;
+    if (x + r.width > innerWidth - 8) x = ev.clientX - r.width - 14;
+    if (y + r.height > innerHeight - 8) y = ev.clientY - r.height - 14;
+    tip.style.left = Math.max(8, x) + "px"; tip.style.top = Math.max(8, y) + "px";
+  };
+  document.querySelectorAll("[data-id]").forEach(el => {
+    el.addEventListener("mouseenter", e => show(el.dataset.id, e));
+    el.addEventListener("click", e => { e.stopPropagation(); show(el.dataset.id, e); });
+    el.addEventListener("mouseleave", () => { if (matchMedia("(hover:hover)").matches) tip.style.display = "none"; });
+  });
+  document.addEventListener("click", e => { if (!tip.contains(e.target)) tip.style.display = "none"; });
+
+  // search + category filter
+  let active = null;
+  const chips = document.getElementById("chips");
+  chips.innerHTML = cats.map(c => `<button class="chip" data-c="${c.id}" style="border-color:${c.color};color:${c.color}">${c.icon} ${esc(c.name)}</button>`).join("");
+  const q = document.getElementById("q");
+  const apply = () => {
+    const term = q.value.trim().toLowerCase();
+    const hit = t => (!active || t.category === active) && (!term || (t.name + " " + t.description).toLowerCase().includes(term));
+    document.querySelectorAll("[data-id]").forEach(el => el.classList.toggle("dim", !hit(byTool[el.dataset.id])));
+    document.querySelectorAll(".cat").forEach(el => el.classList.toggle("dim", !!active && el.dataset.cat !== active));
+    chips.querySelectorAll(".chip").forEach(b => { const on = b.dataset.c === active; b.classList.toggle("on", on); b.style.background = on ? byId[b.dataset.c].color : "#fff"; });
+  };
+  q.addEventListener("input", apply);
+  chips.addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; active = active === b.dataset.c ? null : b.dataset.c; apply(); });
+}
+load();
+</script>
+</body>
+</html>

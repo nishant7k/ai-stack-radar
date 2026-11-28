@@ -1,0 +1,41 @@
+name: Weekly radar update
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"   # Mondays 06:17 UTC
+  workflow_dispatch:        # run it by hand from the Actions tab
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Collect trend signals
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/collect_signals.py
+
+      - name: Render LinkedIn PNG
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+          python scripts/render_png.py
+
+      - name: Open review pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: radar/weekly-update
+          delete-branch: true
+          commit-message: "Weekly radar signals"
+          title: "Weekly radar signals · review ring changes"
+          body-path: reports/latest.md
+          labels: weekly-update
