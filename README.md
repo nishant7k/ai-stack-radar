@@ -1,10 +1,10 @@
-# AI Engineering Tech Radar
+# AI Builder's Radar
 
 An opinionated, weekly-refreshed map of the AI agent stack: **89 tools across 8 layers**, placed in three rings from proven to emerging.
 
 **Live radar:** https://nishant7k.github.io/ai-stack-radar
 
-![AI Engineering Tech Radar](assets/ai-stack-radar.png)
+![AI Builder's Radar](assets/ai-stack-radar.png)
 
 ## The layers
 

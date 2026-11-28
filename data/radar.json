@@ -1,5 +1,5 @@
 {
-  "title": "AI Engineering Tech Radar",
+  "title": "AI Builder's Radar",
   "author": "Nishant Kumar",
   "updated": "2026-11-28",
   "rings": [
@@ -22,56 +22,56 @@
       "name": "Agent frameworks",
       "icon": "🧩",
       "description": "Build agents & multi-agent workflows",
-      "color": "#0d9488"
+      "color": "#2dd4bf"
     },
     {
       "id": "rag",
       "name": "RAG & vector stores",
       "icon": "📚",
       "description": "Ground answers in your own data",
-      "color": "#2563eb"
+      "color": "#60a5fa"
     },
     {
       "id": "observability",
       "name": "Observability & evals",
       "icon": "🔍",
       "description": "Trace, test & score agent behaviour",
-      "color": "#7c3aed"
+      "color": "#a78bfa"
     },
     {
       "id": "protocols",
       "name": "Protocols & standards",
       "icon": "🔌",
       "description": "How agents talk to tools & each other",
-      "color": "#ea580c"
+      "color": "#fb923c"
     },
     {
       "id": "serving",
       "name": "Models, serving & gateways",
       "icon": "☁️",
       "description": "Host, route & run models",
-      "color": "#16a34a"
+      "color": "#4ade80"
     },
     {
       "id": "runtime",
       "name": "Runtime, memory & sandboxes",
       "icon": "🧠",
       "description": "Where agents run, remember & act",
-      "color": "#db2777"
+      "color": "#f472b6"
     },
     {
       "id": "guardrails",
       "name": "Guardrails & security",
       "icon": "🛡️",
       "description": "Keep agents safe & compliant",
-      "color": "#ca8a04"
+      "color": "#facc15"
     },
     {
       "id": "lowcode",
       "name": "Low-code & builders",
       "icon": "🛠️",
       "description": "Agents & automations with little code",
-      "color": "#e11d48"
+      "color": "#fb7185"
     }
   ],
   "tools": [
@@ -1149,31 +1149,31 @@
       "icon": "🔌",
       "title": "Protocols over plugins",
       "text": "MCP connects agents to tools and A2A connects agents to each other. Integrations are becoming standard.",
-      "color": "#ea580c"
+      "color": "#fb923c"
     },
     {
       "icon": "🧰",
       "title": "Every lab ships an SDK",
       "text": "OpenAI, Anthropic, Google, Microsoft and AWS all ship their own agent SDKs. Pick based on your cloud and model strategy.",
-      "color": "#0d9488"
+      "color": "#2dd4bf"
     },
     {
       "icon": "🧪",
       "title": "Evals are table stakes",
       "text": "Tracing and evaluation now come before launch, not after the first incident.",
-      "color": "#7c3aed"
+      "color": "#a78bfa"
     },
     {
       "icon": "🧠",
       "title": "Context engineering",
       "text": "The focus has moved from clever prompts to deciding what the agent knows: retrieval, memory and skills.",
-      "color": "#2563eb"
+      "color": "#60a5fa"
     },
     {
       "icon": "🔐",
       "title": "Agents need a leash",
       "text": "Sandboxes, least-privilege access, agent identity and human approval for risky actions.",
-      "color": "#ca8a04"
+      "color": "#facc15"
     }
   ],
   "links": {

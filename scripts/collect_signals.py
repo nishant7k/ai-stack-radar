@@ -1,4 +1,4 @@
-"""Weekly trend collector for the AI Engineering Tech Radar.
+"""Weekly trend collector for the AI Builder's Radar.
 
 Collects objective signals for every tool in data/radar.json:
   * GitHub stars, archived flag and last push (GitHub REST API)
