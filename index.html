@@ -30,6 +30,45 @@ a{color:inherit}
 .brand{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:2.6px;text-transform:uppercase;color:var(--mut);padding:7px 14px 7px 10px;border:1px solid var(--line2);border-radius:999px;background:rgba(255,255,255,.03);margin-bottom:22px}
 .brand i{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 4px rgba(74,222,128,.15),0 0 12px #4ade80}
 h1{font-size:clamp(32px,4.4vw,62px);font-weight:800;line-height:1.04;letter-spacing:-1.6px}
+.edition{display:inline-flex;flex-direction:column;gap:6px;min-width:250px;padding:18px 22px;margin:0 0 22px;border-radius:18px;border:1px solid var(--line2);background:linear-gradient(160deg,rgba(96,165,250,.10),rgba(167,139,250,.06) 45%,rgba(255,255,255,.02));box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 18px 40px rgba(0,0,0,.35)}
+.edition .ed-top{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+.edition .ed-top span{font-size:11px;font-weight:700;letter-spacing:2.4px;text-transform:uppercase;color:var(--dim)}
+.edition .ed-top b{font-size:34px;font-weight:800;letter-spacing:-1px;line-height:1;background:linear-gradient(90deg,#60a5fa,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+.edition .ed-range{font-size:17px;font-weight:700}
+.edition .ed-sub{font-size:12.5px;color:var(--mut)}
+.edition .ed-links{display:flex;gap:14px;margin-top:6px;font-size:12.5px;font-weight:600}
+.edition .ed-links a{color:#93c5fd;text-decoration:none}.edition .ed-links a:hover{color:#fff}
+.edition .ed-links:empty{display:none}
+@media (min-width:1151px){.edition{position:absolute;top:36px;right:40px;margin:0}.hero h1{max-width:calc(100% - 300px)}}
+.ed-btn{font:inherit;font-size:12.5px;font-weight:600;color:#93c5fd;background:none;border:0;padding:0;cursor:pointer}.ed-btn:hover{color:#fff}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .25s;z-index:20}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(380px,100vw);z-index:21;background:#0c0d12;border-left:1px solid var(--line2);box-shadow:-30px 0 60px rgba(0,0,0,.5);transform:translateX(105%);transition:transform .3s cubic-bezier(.2,.7,.2,1);display:flex;flex-direction:column;padding:22px 20px}
+.drawer.on{transform:none}
+.dr-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px}
+.dr-head h2{font-size:24px;font-weight:800;letter-spacing:-.5px;margin-top:4px}
+.dr-x{font:inherit;font-size:15px;color:var(--mut);background:rgba(255,255,255,.05);border:1px solid var(--line2);border-radius:10px;width:36px;height:36px;cursor:pointer}.dr-x:hover{color:#fff}
+.dr-list{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding-right:2px}
+.dr-row{display:block;text-decoration:none;color:inherit;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px 16px;transition:border-color .2s,background .2s}
+.dr-row:hover{border-color:rgba(147,197,253,.5);background:var(--raise)}
+.dr-row .t{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.dr-row b{font-size:15px}.dr-row .tag{font-size:10.5px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;padding:2px 8px;border-radius:999px;color:#4ade80;background:rgba(74,222,128,.1)}
+.dr-row .tag.view{color:#93c5fd;background:rgba(96,165,250,.12)}
+.dr-row .r{font-size:13.5px;color:var(--mut);margin-top:3px}
+.dr-row .c{font-size:12px;color:var(--dim);margin-top:6px}
+.dr-foot{margin-top:14px;font-size:13px;font-weight:600;color:#93c5fd;text-decoration:none}
+.week{margin:0 0 20px;padding:22px 26px;border-radius:22px;border:1px solid var(--line2);background:linear-gradient(120deg,rgba(45,212,191,.08),rgba(96,165,250,.07) 40%,rgba(167,139,250,.07) 70%,rgba(244,114,182,.06)),var(--card);display:grid;grid-template-columns:230px 1fr;gap:24px;align-items:start}
+.week:empty{display:none}
+.week .wk-h .lbl{margin-bottom:6px}
+.week .wk-h b{display:block;font-size:20px;font-weight:800;letter-spacing:-.3px;line-height:1.2}
+.week .wk-h span{display:block;font-size:12.5px;color:var(--dim);margin-top:6px}
+.week ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.week li{font-size:14px;line-height:1.5;color:#d4d9e3;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+.week li a{display:inline-block;margin-top:4px;font-size:12px;font-weight:600;color:#93c5fd;text-decoration:none}.week li a:hover{color:#fff}
+.week .wk-empty{font-size:14px;color:var(--mut);align-self:center}
+.archived{display:none;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:16px;padding:12px 16px;border-radius:14px;border:1px solid rgba(250,204,21,.35);background:rgba(250,204,21,.07);color:#fde68a;font-size:14px;text-align:center}
+.archived a{color:#fff;font-weight:700}
+body.is-archive .archived{display:flex}
 h1 span{background:linear-gradient(90deg,#2dd4bf,#60a5fa 35%,#a78bfa 65%,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}
 .row{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;flex-wrap:wrap;margin-top:18px}
 .lede{font-size:18px;color:var(--mut);line-height:1.6;max-width:760px;flex:1 1 420px}
@@ -115,6 +154,8 @@ g.blip[data-id],.it{transition:transform .2s ease,opacity .25s,filter .25s}
   .stat{border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
   .stat:nth-child(2n){border-right:0}.stat:nth-last-child(-n+2){border-bottom:0}
   .rings{width:100%}.ring{width:100%}
+  .edition{display:flex;width:100%}
+  .week{grid-template-columns:1fr;padding:18px;gap:14px}
   .lede{font-size:16px}
   .brand{font-size:10.5px;letter-spacing:1.8px}
   .controls input{flex:1 1 100%}
@@ -125,12 +166,15 @@ g.blip[data-id],.it{transition:transform .2s ease,opacity .25s,filter .25s}
 /* export mode: fixed 1600px canvas for the LinkedIn PNG */
 body.export{width:1600px;max-width:none;padding:36px 36px 0}
 body.export .controls{display:none}
+body.export .week{display:none}
 body.export .footer{margin:8px -36px 0;padding:22px 36px}
 </style>
 </head>
 <body>
+<div class="archived" id="archived"></div>
 <div class="panel hero">
   <div class="brand"><i></i><span id="kicker">AI Builder's Radar</span></div>
+  <div class="edition" id="edition"></div>
   <h1>Every layer of the AI agent stack,<br><span>mapped and ranked by maturity.</span></h1>
   <div class="row">
     <p class="lede" id="lede">A curated, weekly-refreshed map of the tools teams use to <b>build, ground, observe and secure</b> AI agents. Proven tools sit at the centre, rising ones in the middle, emerging ones at the edge. Hover any tool for what it does and live adoption signals, or filter by layer and maturity ring to compare options side by side.</p>
@@ -157,11 +201,19 @@ body.export .footer{margin:8px -36px 0;padding:22px 36px}
   <div class="shifts" id="shifts"></div>
 </div>
 
+<div class="week" id="week"></div>
+
 <div class="footer">
   <div id="credit"></div>
   <div class="tag">Build · Orchestrate · Observe · Secure</div>
 </div>
 <div id="tip"></div>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="All editions">
+  <div class="dr-head"><div><div class="lbl" style="margin:0">AI Builder's Radar</div><h2>All editions</h2></div><button class="dr-x" id="drawerX" aria-label="Close">✕</button></div>
+  <div class="dr-list" id="drawerList"></div>
+  <a class="dr-foot" id="drawerFoot" href="archive/">Open the archive page →</a>
+</aside>
 
 <script>
 const EXPORT = new URLSearchParams(location.search).has("export");
@@ -186,8 +238,63 @@ function render(D, M) {
     .sort((a, b) => cats.findIndex(c => c.id === a.category) - cats.findIndex(c => c.id === b.category) || a.ring - b.ring || a._i - b._i);
   tools.forEach((t, i) => t.n = i + 1);
 
-  const edition = new Date(D.updated).toLocaleDateString("en-GB", {day:"numeric", month:"short", year:"numeric"});
-  document.getElementById("kicker").textContent = `${D.title} · Edition ${edition}`;
+  // edition card: number, the week it covers, next edition, past editions
+  const ARCHIVED = /\/archive\/[^/]+\/?(index\.html)?$/.test(location.pathname);
+  const day = iso => new Date(iso + "T00:00:00");
+  const end = day(D.updated), start = new Date(end); start.setDate(end.getDate() - 6);
+  const f = (d, o) => d.toLocaleDateString("en-GB", o);
+  const span = (a, b) => a.getFullYear() !== b.getFullYear() ? `${f(a, {day:"numeric", month:"short", year:"numeric"})} – ${f(b, {day:"numeric", month:"short", year:"numeric"})}`
+    : a.getMonth() !== b.getMonth() ? `${f(a, {day:"numeric", month:"short"})} – ${f(b, {day:"numeric", month:"short", year:"numeric"})}`
+    : `${a.getDate()} – ${f(b, {day:"numeric", month:"short", year:"numeric"})}`;
+  const range = span(start, end);
+  const next = new Date(end); next.setDate(end.getDate() + ((8 - end.getDay()) % 7 || 7));
+  const num = String(D.edition || 1).padStart(2, "0");
+  document.getElementById("kicker").textContent = ARCHIVED ? `${D.title} · Archived edition` : `${D.title} · Live`;
+  if (ARCHIVED) {
+    document.body.classList.add("is-archive");
+    document.querySelector(".brand i").style.cssText = "background:#facc15;box-shadow:0 0 0 4px rgba(250,204,21,.15)";
+    document.getElementById("archived").innerHTML = `You're viewing <b>Edition ${num}</b> (${range}), kept as it was published. <a href="../../">See the latest edition →</a>`;
+  }
+  const edEl = document.getElementById("edition");
+  edEl.innerHTML = `<div class="ed-top"><span>Edition</span><b>${num}</b></div><div class="ed-range">${range}</div>` +
+    `<div class="ed-sub">${ARCHIVED ? "Archived edition" : EXPORT ? "Refreshed every Monday" : `Next edition · ${f(next, {weekday:"short", day:"numeric", month:"short"})}`}</div><div class="ed-links"></div>`;
+  // editions menu: slide-in panel listing the live edition and every archived one
+  if (!EXPORT) {
+    const links = edEl.querySelector(".ed-links");
+    const drawer = document.getElementById("drawer"), scrim = document.getElementById("scrim");
+    const open = on => { drawer.classList.toggle("on", on); scrim.classList.toggle("on", on); drawer.setAttribute("aria-hidden", !on); if (on) document.getElementById("drawerX").focus(); };
+    const changes = c => { const p = [c.new && `+${c.new} new`, c.up && `${c.up} moved in`, c.down && `${c.down} moved out`].filter(Boolean); return p.length ? p.join(" · ") : "No ring changes"; };
+    const count = k => tools.filter(t => t.status === k).length;
+    const here = {edition: D.edition || 1, date: D.updated, from: start.toISOString().slice(0, 10), to: D.updated, tools: tools.length, new: count("new"), up: count("up"), down: count("down")};
+    const row = (e, href, tag) => `<a class="dr-row" href="${href}"><div class="t"><b>Edition ${String(e.edition).padStart(2, "0")}</b>${tag || ""}</div><div class="r">${span(day(e.from), day(e.to))}</div><div class="c">${e.tools} tools · ${changes(e)}</div></a>`;
+    const build = list => {
+      const rows = ARCHIVED
+        ? [`<a class="dr-row" href="../../"><div class="t"><b>Latest edition</b><span class="tag">Live</span></div><div class="r">The current radar</div></a>`,
+           ...list.map(e => row(e, `../${e.date}/`, e.date === D.updated ? `<span class="tag view">Viewing</span>` : ""))]
+        : [row(here, "./", `<span class="tag">Live</span>`), ...list.map(e => row(e, `archive/${e.date}/`))];
+      document.getElementById("drawerList").innerHTML = rows.join("");
+      document.getElementById("drawerFoot").href = ARCHIVED ? "../" : "archive/";
+      document.getElementById("drawerFoot").style.display = list.length ? "" : "none";
+      const n = ARCHIVED ? list.length + 1 : list.length + 1;
+      links.innerHTML = (ARCHIVED ? `<a href="../../">Latest edition →</a>` : "") + `<button class="ed-btn" type="button">All editions${n > 1 ? ` (${n})` : ""} ☰</button>`;
+      links.querySelector(".ed-btn").addEventListener("click", e => { e.stopPropagation(); open(true); });
+    };
+    fetch(ARCHIVED ? "../index.json" : "archive/index.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : []).then(build).catch(() => build([]));
+    scrim.addEventListener("click", () => open(false));
+    document.getElementById("drawerX").addEventListener("click", () => open(false));
+    drawer.addEventListener("click", e => e.stopPropagation());
+    // mouse: leaving the panel closes it (short grace so brushing the edge doesn't snap it shut)
+    let outT = 0;
+    drawer.addEventListener("pointerleave", e => { if (e.pointerType === "mouse" && drawer.classList.contains("on")) outT = setTimeout(() => open(false), 350); });
+    drawer.addEventListener("pointerenter", () => clearTimeout(outT));
+    addEventListener("keydown", e => { if (e.key === "Escape") open(false); });
+  }
+
+  // "This week in the stack": the agent's short, sourced highlights for this edition
+  const H = (D.highlights || []).filter(h => h && h.text);
+  document.getElementById("week").innerHTML = `<div class="wk-h"><div class="lbl">This week in the stack</div><b>Edition ${num}</b><span>${range}</span></div>` +
+    (H.length ? `<ul>${H.map(h => `<li>${esc(h.text)}${h.url ? `<br><a href="${esc(h.url)}" target="_blank" rel="noopener">Source ↗</a>` : ""}</li>`).join("")}</ul>`
+      : `<div class="wk-empty">${ARCHIVED ? "No highlights were recorded for this edition." : `Weekly highlights start with the next edition on ${f(next, {weekday:"long", day:"numeric", month:"short"})}: the few releases and shifts that mattered most, each with its source.`}</div>`);
   const fresh = tools.filter(t => t.status === "new").length;
   document.getElementById("stats").innerHTML = [
     [tools.length, "tools tracked"], [cats.length, "stack layers"], [D.rings.length, "maturity rings"],

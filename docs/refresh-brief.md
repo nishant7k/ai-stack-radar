@@ -2,10 +2,21 @@
 
 You are the weekly editor of **AI Builder's Radar** (this repo), a curated map of the AI agent stack
 published at https://nishant7k.github.io/ai-stack-radar/ under the author's name.
-Every Monday you research the past week, update `data/radar.json`, and publish a new edition.
-Accuracy matters more than activity: a quiet week with zero changes is a good outcome.
+Every Monday you publish a new numbered edition: archive last week's, research the past week,
+update `data/radar.json`, and publish. Accuracy matters more than activity: an edition with
+zero tool changes is a good outcome, and it is still published so the weekly record stays unbroken.
 
-## 1. Gather evidence
+## 1. Start the new edition
+
+Run `python3 scripts/new_edition.py` **first, before anything else changes**. It:
+- copies the current edition, exactly as published, to `archive/<its date>/` (a working page),
+- updates `archive/index.json` and the `archive/index.html` "Past editions" page,
+- bumps `data/radar.json`: `edition` + 1, `updated` = today, every `status` reset to `null`.
+
+If it says today's edition already exists, stop: this week has been published.
+Never edit or delete anything under `archive/` by hand.
+
+## 2. Gather evidence
 
 1. Read `data/radar.json` and `README.md` to learn the 8 categories, 3 rings and current tools.
 2. Run `python3 scripts/collect_signals.py` (set `GITHUB_TOKEN` if one is available).
@@ -16,7 +27,7 @@ Accuracy matters more than activity: a quiet week with zero changes is a good ou
    security incidents, and protocol or standard updates. Prefer primary sources
    (official blogs, release notes, GitHub releases, docs) over aggregators.
 
-## 2. Decide (rings mean)
+## 3. Decide (rings mean)
 
 - **Mainstream (0):** proven at scale; a safe default for most teams.
 - **Rising (1):** production-ready and gaining fast; worth a pilot.
@@ -32,9 +43,8 @@ Rules:
 - Never invent tools, numbers or URLs. If you cannot verify something, leave it out.
 - Keep the author's voice: plain, practical, no hype words.
 
-## 3. Edit `data/radar.json`
+## 4. Edit `data/radar.json`
 
-- First reset every tool's `status` to `null`.
 - Added tools: `status: "new"`, plus `id` (lowercase-kebab-case), `name`, `category`, `ring`,
   `description` (one sentence, 20–160 characters), `url` (https, official), and
   `github` / `pypi` / `npm` when they exist (else `null`). Append them to `tools`.
@@ -42,10 +52,15 @@ Rules:
 - Review the `shifts` cards (3–6 trends shaping the stack). Rewrite a card only when the week's
   evidence clearly changes the picture. Keep `icon`, `title`, `text` (max 170 characters), `color`
   (reuse the category colours already in the file).
-- Set `updated` to today's date (YYYY-MM-DD) if anything changed.
-- Do **not** edit `rings`, `categories`, `links`, `author` or `title`.
+- Write `highlights`: the 2–4 developments of the past week that matter most to people
+  building agents, shown in the "This week in the stack" banner. Each is
+  `{"text": "...", "url": "https://..."}`: one plain sentence (20–200 characters) saying what
+  happened and why it matters, linked to its primary source. Highlights can mention news
+  that did not change any ring. Never write a highlight you cannot source.
+- Do **not** edit `edition`, `updated`, `rings`, `categories`, `links`, `author` or `title`
+  (step 1 already set the edition and date).
 
-## 4. Check
+## 5. Check
 
 1. `python3 scripts/validate_radar.py` must print `OK`. If it fails, fix the data and rerun.
    Never edit the validator or its limits.
@@ -53,11 +68,12 @@ Rules:
    `pip install playwright && python3 -m playwright install --with-deps chromium && python3 scripts/render_png.py`.
    If the browser cannot be installed, skip this step and say so in the PR.
 
-## 5. Publish
+## 6. Publish
 
-1. Create branch `radar/edition-<today>` and commit `data/radar.json`, `data/metrics/`,
-   `reports/` and `assets/ai-stack-radar.png` with message `Radar edition <today>`.
-2. Open a pull request titled `Radar edition <today>` whose body is a changelog:
+1. Create branch `radar/edition-<NN>` (the new edition number) and commit everything that changed:
+   `archive/`, `data/radar.json`, `data/metrics/`, `reports/` and `assets/ai-stack-radar.png`,
+   with message `Radar edition <NN> · <today>`.
+2. Open a pull request with the same title whose body is a changelog:
    - each added, moved and removed tool with one line of reasoning and source links,
    - any changed shift cards,
    - "No ring changes this week" when nothing moved,

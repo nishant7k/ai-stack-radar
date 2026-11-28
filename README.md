@@ -32,19 +32,24 @@ Placements are my own view as an architect working on enterprise AI modernisatio
 - **Hover or click a tool**, in the lists or on the map, to spotlight it and see what it does, with live GitHub stars and weekly downloads.
 - **Share a tool:** clicking adds it to the address, e.g. [`#langgraph`](https://nishant7k.github.io/ai-stack-radar/#langgraph). The link opens with that tool spotlighted.
 - **Filter** by layer (the coloured buttons), by maturity (click a ring card), or search by name.
+- The **edition card** (top right) shows the edition number, the week it covers and when the next one is due. **All editions ☰** opens a side menu of every edition, with what changed in each.
+- **This week in the stack** (near the bottom) lists the 2–4 developments that mattered most that week, each linked to its source.
 - Markers: ◉ new this edition · ▲ moved in · ▼ moved out.
 
 ## How it stays current
 
-Every Monday morning (UK time) a Claude cloud agent publishes a new edition on its own:
+Every Monday morning (UK time) a Claude cloud agent publishes a new numbered edition on its own:
 
-1. collects **GitHub stars**, **PyPI/npm weekly downloads**, repo health and **fast-growing new repos** (`scripts/collect_signals.py`);
-2. researches the past week in each layer from primary sources: releases, launches, deprecations, standards;
-3. updates [`data/radar.json`](data/radar.json): new tools, ring moves, the "shifts" cards and the edition date;
-4. must pass [`scripts/validate_radar.py`](scripts/validate_radar.py), which caps each edition at 5 additions, 3 removals and 5 ring moves (one ring at a time) and checks every entry;
-5. re-renders the share image (`scripts/render_png.py`), then opens and merges a pull request titled **Radar edition &lt;date&gt;** with every change and its sources.
+1. archives last week's edition, exactly as published, to [`archive/<date>/`](archive/) and starts the next one (`scripts/new_edition.py`);
+2. collects **GitHub stars**, **PyPI/npm weekly downloads**, repo health and **fast-growing new repos** (`scripts/collect_signals.py`);
+3. researches the past week in each layer from primary sources: releases, launches, deprecations, standards;
+4. updates [`data/radar.json`](data/radar.json): new tools, ring moves, the week's sourced highlights and the "shifts" cards;
+5. must pass [`scripts/validate_radar.py`](scripts/validate_radar.py), which caps each edition at 5 additions, 3 removals and 5 ring moves (one ring at a time), checks every entry and confirms last week was archived;
+6. re-renders the share image (`scripts/render_png.py`), then opens and merges a pull request titled **Radar edition &lt;NN&gt; · &lt;date&gt;** with every change and its sources.
 
-The agent's full instructions are in [`docs/refresh-brief.md`](docs/refresh-brief.md). To see what changed in any week, or why, read that week's pull request. A quiet week with no changes is a normal outcome.
+The agent's full instructions are in [`docs/refresh-brief.md`](docs/refresh-brief.md). To see what changed in any week, or why, read that week's pull request. A quiet week with no changes is a normal outcome, and still gets its own edition.
+
+**Past editions:** every edition stays online at [`/archive/`](https://nishant7k.github.io/ai-stack-radar/archive/), each as a working copy of the page as it was published, so you can compare how the stack has moved.
 
 ## Suggest a tool or a ring change
 
@@ -69,13 +74,14 @@ Everything lives in [`data/radar.json`](data/radar.json):
 }
 ```
 
-Change `updated` at the top when you publish a new edition. Category colours, ring descriptions and the "shifts" cards are in the same file. Run `python3 scripts/validate_radar.py` before committing.
+To publish an edition by hand, run `python3 scripts/new_edition.py` first (it archives the current edition and sets the new `edition` and `updated`), then make your edits. Category colours, ring descriptions and the "shifts" cards are in the same file. Run `python3 scripts/validate_radar.py` before committing.
 
 ## Run locally
 
 ```bash
 python3 -m http.server 8000           # open http://localhost:8000
 python3 scripts/collect_signals.py    # optional: GITHUB_TOKEN=… for higher rate limits
+python3 scripts/new_edition.py        # start a new edition (archives the current one)
 python3 scripts/validate_radar.py     # check data/radar.json
 pip install playwright && python -m playwright install chromium
 python3 scripts/render_png.py         # writes assets/ai-stack-radar.png
@@ -90,7 +96,8 @@ Open the page through the local server, not by double-clicking `index.html`: bro
 | `index.html` | The whole site: layout, styles and radar drawing |
 | `data/radar.json` | Tools, rings, categories and "shifts" (the only file a new edition edits) |
 | `data/metrics/`, `reports/` | Weekly signals and reports, written by the collector |
-| `scripts/` | Signal collector, validator and share-image renderer |
+| `archive/` | Every past edition as a working page (`archive/<date>/`), plus the Past editions list |
+| `scripts/` | Edition switch-over, signal collector, validator and share-image renderer |
 | `docs/refresh-brief.md` | Instructions for the weekly research agent |
 | `.github/workflows/weekly-update.yml` | Manual, stats-only run of the collector (opens a PR) |
 

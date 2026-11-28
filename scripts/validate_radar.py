@@ -21,13 +21,15 @@ HEX = re.compile(r"^#[0-9a-fA-F]{6}$")
 
 
 def check_structure(d, errs):
-    for k in ("title", "author", "updated", "rings", "categories", "tools", "shifts", "links"):
+    for k in ("title", "author", "updated", "edition", "rings", "categories", "tools", "shifts", "links"):
         if k not in d:
             errs.append(f"missing top-level key: {k}")
     try:
         date.fromisoformat(d.get("updated", ""))
     except ValueError:
         errs.append("updated must be YYYY-MM-DD")
+    if not isinstance(d.get("edition"), int) or d["edition"] < 1:
+        errs.append("edition must be a whole number from 1")
     if len(d.get("rings", [])) != 3:
         errs.append("there must be exactly 3 rings")
     cats = {c.get("id") for c in d.get("categories", [])}
@@ -63,6 +65,15 @@ def check_structure(d, errs):
         gh = t.get("github")
         if gh is not None and not re.fullmatch(r"[\w.-]+/[\w.-]+", gh):
             errs.append(f"{tid}: github must be owner/repo or null")
+    hl = d.get("highlights", [])
+    if not isinstance(hl, list) or len(hl) > 4:
+        errs.append("highlights must be a list of at most 4 items")
+    else:
+        for h in hl:
+            if not 20 <= len(h.get("text", "")) <= 200:
+                errs.append(f"highlight {h.get('text', '')[:30]!r}: text should be 20-200 characters")
+            if not URL.match(h.get("url") or ""):
+                errs.append(f"highlight {h.get('text', '')[:30]!r}: needs an https source url")
     shifts = d.get("shifts", [])
     if not 3 <= len(shifts) <= 6:
         errs.append("there must be 3-6 shifts")
@@ -103,8 +114,17 @@ def check_changes(old, new, errs):
         if old.get(k) != new.get(k):
             errs.append(f"{k} changed; the refresh must not edit it")
     changed = added or removed or moved or old.get("shifts") != new.get("shifts")
-    if changed and new.get("updated") <= old.get("updated"):
-        errs.append("content changed but 'updated' was not moved forward")
+    if new.get("updated") != old.get("updated"):
+        if new.get("updated") < old.get("updated"):
+            errs.append("'updated' moved backwards")
+        if new.get("edition") != old.get("edition", 0) + 1:
+            errs.append(f"new date needs edition {old.get('edition', 0) + 1} (run scripts/new_edition.py)")
+        if old.get("edition") and not (ROOT / "archive" / old["updated"] / "data" / "radar.json").exists():
+            errs.append(f"edition {old['edition']} was not archived to archive/{old['updated']}/ (run scripts/new_edition.py)")
+    elif changed:
+        errs.append("content changed but this is still last edition's date (run scripts/new_edition.py)")
+    elif "edition" in old and new.get("edition") != old.get("edition"):
+        errs.append("edition changed without a new date")
     return sorted(added), sorted(removed), sorted(moved)
 
 
