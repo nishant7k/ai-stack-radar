@@ -1,6 +1,6 @@
 # AI Builder's Radar
 
-An opinionated, weekly-refreshed map of the AI agent stack: **89 tools across 8 layers**, placed in three rings from proven to emerging.
+A curated, weekly-refreshed map of the AI agent stack: **about 90 tools across 8 layers**, placed in three rings from proven to emerging.
 
 **Live radar:** https://nishant7k.github.io/ai-stack-radar
 
@@ -25,18 +25,26 @@ An opinionated, weekly-refreshed map of the AI agent stack: **89 tools across 8 
 - **Rising:** production-ready and gaining fast, worth a pilot.
 - **Emerging:** new or fast-moving, watch and experiment.
 
-Placements are my own view as an architect working on enterprise AI modernisation. They aren't exhaustive, and they aren't vendor rankings.
+Placements are my own view as an architect working on enterprise AI modernisation, kept current each week by a research agent working under fixed rules (below). They aren't exhaustive, and they aren't vendor rankings.
+
+## Using the radar
+
+- **Hover or click a tool**, in the lists or on the map, to spotlight it and see what it does, with live GitHub stars and weekly downloads.
+- **Share a tool:** clicking adds it to the address, e.g. [`#langgraph`](https://nishant7k.github.io/ai-stack-radar/#langgraph). The link opens with that tool spotlighted.
+- **Filter** by layer (the coloured buttons), by maturity (click a ring card), or search by name.
+- Markers: ◉ new this edition · ▲ moved in · ▼ moved out.
 
 ## How it stays current
 
-Every Monday a GitHub Action:
+Every Monday morning (UK time) a Claude cloud agent publishes a new edition on its own:
 
-1. collects **GitHub stars**, **PyPI/npm weekly downloads** and repo health for every tool (`scripts/collect_signals.py`);
-2. looks for **fast-growing new repos** tagged `ai-agents`, `mcp`, `llm`, `rag` or `agentic-ai` that aren't on the radar yet;
-3. re-renders the **LinkedIn PNG** (`scripts/render_png.py`);
-4. opens a **pull request** with a report of suggested ring moves and the evidence for each.
+1. collects **GitHub stars**, **PyPI/npm weekly downloads**, repo health and **fast-growing new repos** (`scripts/collect_signals.py`);
+2. researches the past week in each layer from primary sources: releases, launches, deprecations, standards;
+3. updates [`data/radar.json`](data/radar.json): new tools, ring moves, the "shifts" cards and the edition date;
+4. must pass [`scripts/validate_radar.py`](scripts/validate_radar.py), which caps each edition at 5 additions, 3 removals and 5 ring moves (one ring at a time) and checks every entry;
+5. re-renders the share image (`scripts/render_png.py`), then opens and merges a pull request titled **Radar edition &lt;date&gt;** with every change and its sources.
 
-Nothing moves automatically. I review the PR, edit `data/radar.json` if I agree, and merge. The site updates within a minute.
+The agent's full instructions are in [`docs/refresh-brief.md`](docs/refresh-brief.md). To see what changed in any week, or why, read that week's pull request. A quiet week with no changes is a normal outcome.
 
 ## Suggest a tool or a ring change
 
@@ -61,22 +69,36 @@ Everything lives in [`data/radar.json`](data/radar.json):
 }
 ```
 
-Change `updated` at the top when you publish a new edition. Category colours, ring descriptions and the "shifts" cards are in the same file.
+Change `updated` at the top when you publish a new edition. Category colours, ring descriptions and the "shifts" cards are in the same file. Run `python3 scripts/validate_radar.py` before committing.
 
 ## Run locally
 
 ```bash
-python3 -m http.server 8000        # open http://localhost:8000
-python3 scripts/collect_signals.py # optional: GITHUB_TOKEN=… for higher rate limits
+python3 -m http.server 8000           # open http://localhost:8000
+python3 scripts/collect_signals.py    # optional: GITHUB_TOKEN=… for higher rate limits
+python3 scripts/validate_radar.py     # check data/radar.json
 pip install playwright && python -m playwright install chromium
-python3 scripts/render_png.py      # writes assets/ai-stack-radar.png
+python3 scripts/render_png.py         # writes assets/ai-stack-radar.png
 ```
+
+Open the page through the local server, not by double-clicking `index.html`: browsers block a page opened as a file from loading `data/radar.json`.
+
+## Repository layout
+
+| Path | What it is |
+|---|---|
+| `index.html` | The whole site: layout, styles and radar drawing |
+| `data/radar.json` | Tools, rings, categories and "shifts" (the only file a new edition edits) |
+| `data/metrics/`, `reports/` | Weekly signals and reports, written by the collector |
+| `scripts/` | Signal collector, validator and share-image renderer |
+| `docs/refresh-brief.md` | Instructions for the weekly research agent |
+| `.github/workflows/weekly-update.yml` | Manual, stats-only run of the collector (opens a PR) |
 
 ## One-time GitHub setup
 
 1. **Settings → Pages:** deploy from branch `main`, folder `/ (root)`.
-2. **Settings → Actions → General → Workflow permissions:** choose *Read and write permissions* and tick *Allow GitHub Actions to create and approve pull requests*.
-3. **Actions → Weekly radar update → Run workflow** to create the first snapshot.
+2. **Weekly agent:** a Claude cloud scheduled task running *Follow docs/refresh-brief.md* every Monday, with the Claude GitHub app installed on this repo.
+3. **Optional, for the manual workflow:** *Settings → Actions → General → Workflow permissions*: choose *Read and write permissions* and tick *Allow GitHub Actions to create and approve pull requests*.
 
 ---
 

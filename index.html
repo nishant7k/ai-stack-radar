@@ -7,8 +7,10 @@
 <title>AI Builder's Radar · Nishant Kumar</title>
 <meta name="description" content="A curated, weekly-refreshed radar of the AI agent stack: frameworks, RAG, observability, protocols, serving, runtime, guardrails and low-code builders, placed by maturity.">
 <meta property="og:title" content="AI Builder's Radar">
-<meta property="og:description" content="Every layer of the AI agent stack, mapped. 89 tools across 8 layers, placed by maturity and refreshed weekly.">
+<meta property="og:description" content="Every layer of the AI agent stack, mapped: about 90 tools across 8 layers, placed by maturity and refreshed weekly.">
 <meta property="og:image" content="assets/ai-stack-radar.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -46,7 +48,7 @@ h1 span{background:linear-gradient(90deg,#2dd4bf,#60a5fa 35%,#a78bfa 65%,#f472b6
 .band{opacity:0;transition:opacity .3s;pointer-events:none}.band.on{opacity:1}
 .rg{transition:opacity .2s}.rg.off{opacity:.3}
 .ring b{font-size:14.5px;display:flex;align-items:center;gap:8px;font-weight:700;white-space:nowrap}
-.ring b i{width:14px;height:14px;border-radius:50%;display:inline-block;border:1px solid rgba(255,255,255,.25)}
+.ring b i{flex:0 0 14px;width:14px;height:14px;border-radius:50%;display:inline-block;border:1px solid rgba(255,255,255,.25)}
 .ring span{font-size:12.5px;color:var(--mut);display:block;margin-top:5px;line-height:1.45}
 .controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:20px}
 .controls input{flex:0 1 300px;font:inherit;font-size:15px;padding:11px 15px;border-radius:12px;border:1px solid var(--line2);background:var(--soft);color:var(--ink);outline:none;transition:border-color .2s,box-shadow .2s}
@@ -106,6 +108,15 @@ g.blip[data-id],.it{transition:transform .2s ease,opacity .25s,filter .25s}
   #chips{flex-wrap:nowrap!important;overflow-x:auto;width:100%;padding-bottom:4px}.chip{white-space:nowrap}
   body{padding:16px 16px 0}.panel{padding:18px}.hero{padding:26px 20px}.main{grid-template-columns:1fr}
   .stat{padding:12px 16px}.stat b{font-size:21px}
+  .stats{display:grid;grid-template-columns:1fr 1fr;width:100%}
+  .stat{border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .stat:nth-child(2n){border-right:0}.stat:nth-last-child(-n+2){border-bottom:0}
+  .rings{width:100%}.ring{width:100%}
+  .lede{font-size:16px}
+  .brand{font-size:10.5px;letter-spacing:1.8px}
+  .controls input{flex:1 1 100%}
+  .radar{margin:0 -14px}
+  .rg .t{flex-basis:58px}
   .footer{margin:8px -16px 0;padding:20px 16px}
 }
 /* export mode: fixed 1600px canvas for the LinkedIn PNG */
@@ -127,7 +138,7 @@ body.export .footer{margin:8px -36px 0;padding:22px 36px}
 
 <div class="panel">
   <div class="controls">
-    <input id="q" type="search" placeholder="Search tools, e.g. MCP, vector, evals…" aria-label="Search tools">
+    <input id="q" type="search" placeholder="Search tools: MCP, vector, evals…" aria-label="Search tools">
     <div id="chips" style="display:flex;gap:8px;flex-wrap:wrap"></div>
     <div class="marks"><span>◉ new</span><span>▲ moved in</span><span>▼ moved out</span></div>
   </div>
@@ -184,7 +195,7 @@ function render(D, M) {
   document.getElementById("shifts").innerHTML = (D.shifts || []).map(s =>
     `<div class="sh"><div class="ic" style="border-color:${s.color}55;background:${s.color}14">${s.icon}</div><b style="color:${s.color}">${esc(s.title)}</b><span>${esc(s.text)}</span></div>`).join("");
   document.getElementById("credit").innerHTML =
-    `<b>${esc(D.author)}</b> · Technical Architect · <a href="${D.links.linkedin}">linkedin/nishant7k</a> · <a href="${D.links.newsletter}">nishant.beehiiv.com</a> · Ring placement is the author's view, ${new Date(D.updated).toLocaleDateString("en-GB",{month:"short",year:"numeric"})}, and not exhaustive · <a href="${D.links.github}">Suggest a tool</a>`;
+    `<b>${esc(D.author)}</b> <a href="${D.links.linkedin}">linkedin/nishant7k</a> · <a href="${D.links.newsletter}">nishant.beehiiv.com</a> · Ring placement is the author's view, ${new Date(D.updated).toLocaleDateString("en-GB",{month:"short",year:"numeric"})}, and not exhaustive · <a href="${D.links.github}">Suggest a tool</a>`;
 
   const mark = t => t.status === "new" ? "◉" : t.status === "up" ? "▲" : t.status === "down" ? "▼" : "";
   // legends
@@ -271,13 +282,14 @@ function render(D, M) {
   }
 
   // tooltip
+  let anchorY = 0, autoScroll = false;
   const tip = document.getElementById("tip"), byTool = Object.fromEntries(tools.map(t => [t.id, t]));
   const show = (id, ev) => {
     const t = byTool[id]; if (!t) return; const c = byId[t.category], m = M[t.id] || {};
     const stats = [m.stars != null && `★ ${fmt(m.stars)} GitHub stars`, m.downloads_week != null && `⬇ ${fmt(m.downloads_week)} downloads/week`].filter(Boolean).join(" · ");
     const st = {new: "New this edition", up: "Moved in", down: "Moved out"}[t.status];
     tip.innerHTML = `<div class="k" style="color:${c.color}">${t.n} · ${esc(c.name)} · ${D.rings[t.ring].name}${st ? " · " + st : ""}</div><h4>${esc(t.name)}</h4><div>${esc(t.description)}</div>${stats ? `<div class="m">${stats}</div>` : ""}${t.url ? `<a href="${t.url}" target="_blank" rel="noopener">Open ↗</a>` : ""}`;
-    tip.style.display = "block";
+    tip.style.display = "block"; anchorY = scrollY;
     const r = tip.getBoundingClientRect();
     let x = ev.clientX + 14, y = ev.clientY + 14;
     if (x + r.width > innerWidth - 8) x = ev.clientX - r.width - 14;
@@ -311,11 +323,15 @@ function render(D, M) {
     const id = decodeURIComponent(location.hash.slice(1)); if (!byTool[id]) return;
     pinned = id; focus(id);
     const g = document.querySelector(`g.blip[data-id="${id}"]`);
-    g.scrollIntoView({block: "center", behavior: "smooth"});
-    setTimeout(() => { const r = g.getBoundingClientRect(); show(id, {clientX: r.right, clientY: r.bottom}); }, 700);
+    autoScroll = true; g.scrollIntoView({block: "center", behavior: "smooth"});
+    setTimeout(() => { autoScroll = false; const r = g.getBoundingClientRect(); show(id, {clientX: r.right, clientY: r.bottom}); }, 900);
   };
   if (location.hash) setTimeout(openHash, MOTION ? 1900 : 0);
   window.addEventListener("hashchange", openHash);
+  // scrolling away (or Esc) clears the selection so nothing floats over the page
+  const clearAll = () => { tip.style.display = "none"; if (pinned || document.body.classList.contains("focus")) { pinned = null; focus(null); setHash(null); } };
+  addEventListener("scroll", () => { if (!autoScroll && Math.abs(scrollY - anchorY) > 40) clearAll(); }, {passive: true});
+  addEventListener("keydown", e => { if (e.key === "Escape") clearAll(); });
 
   // search + category filter
   let active = null, ring = null;
