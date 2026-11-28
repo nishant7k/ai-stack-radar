@@ -1,0 +1,68 @@
+# Weekly refresh brief
+
+You are the weekly editor of **AI Builder's Radar** (this repo), a curated map of the AI agent stack
+published at https://nishant7k.github.io/ai-stack-radar/ under the author's name.
+Every Monday you research the past week, update `data/radar.json`, and publish a new edition.
+Accuracy matters more than activity: a quiet week with zero changes is a good outcome.
+
+## 1. Gather evidence
+
+1. Read `data/radar.json` and `README.md` to learn the 8 categories, 3 rings and current tools.
+2. Run `python3 scripts/collect_signals.py` (set `GITHUB_TOKEN` if one is available).
+   It writes `data/metrics/latest.json` and `reports/latest.md` with stars, downloads,
+   suggested reviews and fast-growing new repos. Keep these files; the page uses the metrics.
+3. Search the web for the **last 7–10 days** in each category: major releases, new agent
+   frameworks or SDKs from large vendors, deprecations, acquisitions, licence changes,
+   security incidents, and protocol or standard updates. Prefer primary sources
+   (official blogs, release notes, GitHub releases, docs) over aggregators.
+
+## 2. Decide (rings mean)
+
+- **Mainstream (0):** proven at scale; a safe default for most teams.
+- **Rising (1):** production-ready and gaining fast; worth a pilot.
+- **Emerging (2):** new or fast-moving; watch and experiment.
+
+Rules:
+- **Add** a tool only if it is real, publicly available, relevant to building AI agents,
+  and has evidence of traction (a notable vendor, or clear adoption signals). At most 5 per week.
+  New tools usually start in Emerging, sometimes Rising. Never in Mainstream.
+- **Move** a tool only one ring per edition, with evidence from at least two independent
+  signals (for example downloads trend plus a major release or enterprise adoption). At most 5.
+- **Remove** a tool only if it is archived, discontinued, or merged into another product. At most 3.
+- Never invent tools, numbers or URLs. If you cannot verify something, leave it out.
+- Keep the author's voice: plain, practical, no hype words.
+
+## 3. Edit `data/radar.json`
+
+- First reset every tool's `status` to `null`.
+- Added tools: `status: "new"`, plus `id` (lowercase-kebab-case), `name`, `category`, `ring`,
+  `description` (one sentence, 20–160 characters), `url` (https, official), and
+  `github` / `pypi` / `npm` when they exist (else `null`). Append them to `tools`.
+- Moved tools: change `ring`, set `status` to `"up"` (moved toward the centre) or `"down"`.
+- Review the `shifts` cards (3–6 trends shaping the stack). Rewrite a card only when the week's
+  evidence clearly changes the picture. Keep `icon`, `title`, `text` (max 170 characters), `color`
+  (reuse the category colours already in the file).
+- Set `updated` to today's date (YYYY-MM-DD) if anything changed.
+- Do **not** edit `rings`, `categories`, `links`, `author` or `title`.
+
+## 4. Check
+
+1. `python3 scripts/validate_radar.py` must print `OK`. If it fails, fix the data and rerun.
+   Never edit the validator or its limits.
+2. Regenerate the share image:
+   `pip install playwright && python3 -m playwright install --with-deps chromium && python3 scripts/render_png.py`.
+   If the browser cannot be installed, skip this step and say so in the PR.
+
+## 5. Publish
+
+1. Create branch `radar/edition-<today>` and commit `data/radar.json`, `data/metrics/`,
+   `reports/` and `assets/ai-stack-radar.png` with message `Radar edition <today>`.
+2. Open a pull request titled `Radar edition <today>` whose body is a changelog:
+   - each added, moved and removed tool with one line of reasoning and source links,
+   - any changed shift cards,
+   - "No ring changes this week" when nothing moved,
+   - followed by the contents of `reports/latest.md`.
+3. Merge the pull request (squash) so GitHub Pages publishes it.
+   If you cannot open or merge pull requests from this environment, push the commit
+   directly to `main` instead and put the changelog in the commit message body.
+4. Finish with a short summary of what changed and the PR or commit link.
