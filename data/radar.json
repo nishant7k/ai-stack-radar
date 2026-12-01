@@ -1,9 +1,14 @@
 {
   "title": "AI Builder's Radar",
   "author": "Nishant Kumar",
-  "updated": "2026-11-28",
-  "edition": 1,
-  "highlights": [],
+  "updated": "2026-12-01",
+  "edition": 2,
+  "highlights": [
+    {
+      "text": "Vercel's eve, an open-source framework for durable backend agents, shipped six releases in about ten days (1.2 to 1.6.1), adding sandboxes, channels and evals.",
+      "url": "https://github.com/vercel/eve/releases"
+    }
+  ],
   "rings": [
     {
       "name": "Mainstream",
@@ -1144,6 +1149,18 @@
       "pypi": null,
       "npm": null,
       "status": null
+    },
+    {
+      "id": "vercel-eve",
+      "name": "Vercel eve",
+      "category": "frameworks",
+      "ring": 2,
+      "description": "Vercel's open-source, filesystem-first framework for durable backend AI agents with sandboxes and MCP.",
+      "url": "https://github.com/vercel/eve",
+      "github": "vercel/eve",
+      "pypi": null,
+      "npm": "eve",
+      "status": "new"
     }
   ],
   "shifts": [
