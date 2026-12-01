@@ -247,7 +247,14 @@ function render(D, M) {
     : a.getMonth() !== b.getMonth() ? `${f(a, {day:"numeric", month:"short"})} – ${f(b, {day:"numeric", month:"short", year:"numeric"})}`
     : `${a.getDate()} – ${f(b, {day:"numeric", month:"short", year:"numeric"})}`;
   const range = span(start, end);
+  // editions publish on Mondays (the scheduled agent runs Mon 07:00 UTC). Promise the next Monday
+  // only while it is still ahead; once it has passed without a new edition, state the plain fact.
   const next = new Date(end); next.setDate(end.getDate() + ((8 - end.getDay()) % 7 || 7));
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const onTime = today <= next;
+  const status = ARCHIVED ? "Archived edition" : EXPORT ? "Refreshed every Monday"
+    : onTime ? `Next edition · ${f(next, {weekday:"short", day:"numeric", month:"short"})}`
+    : `Last updated · ${f(end, {weekday:"short", day:"numeric", month:"short"})}`;
   const num = String(D.edition || 1).padStart(2, "0");
   document.getElementById("kicker").textContent = ARCHIVED ? `${D.title} · Archived edition` : `${D.title} · Live`;
   if (ARCHIVED) {
@@ -257,7 +264,7 @@ function render(D, M) {
   }
   const edEl = document.getElementById("edition");
   edEl.innerHTML = `<div class="ed-top"><span>Edition</span><b>${num}</b></div><div class="ed-range">${range}</div>` +
-    `<div class="ed-sub">${ARCHIVED ? "Archived edition" : EXPORT ? "Refreshed every Monday" : `Next edition · ${f(next, {weekday:"short", day:"numeric", month:"short"})}`}</div><div class="ed-links"></div>`;
+    `<div class="ed-sub">${status}</div><div class="ed-links"></div>`;
   // editions menu: slide-in panel listing the live edition and every archived one
   if (!EXPORT) {
     const links = edEl.querySelector(".ed-links");
@@ -294,7 +301,7 @@ function render(D, M) {
   const H = (D.highlights || []).filter(h => h && h.text);
   document.getElementById("week").innerHTML = `<div class="wk-h"><div class="lbl">This week in the stack</div><b>Edition ${num}</b><span>${range}</span></div>` +
     (H.length ? `<ul>${H.map(h => `<li>${esc(h.text)}${h.url ? `<br><a href="${esc(h.url)}" target="_blank" rel="noopener">Source ↗</a>` : ""}</li>`).join("")}</ul>`
-      : `<div class="wk-empty">${ARCHIVED ? "No highlights were recorded for this edition." : `Weekly highlights start with the next edition on ${f(next, {weekday:"long", day:"numeric", month:"short"})}: the few releases and shifts that mattered most, each with its source.`}</div>`);
+      : `<div class="wk-empty">${ARCHIVED ? "No highlights were recorded for this edition." : (onTime ? `Weekly highlights arrive with the next edition on ${f(next, {weekday:"long", day:"numeric", month:"short"})}: the few releases and shifts that mattered most, each with its source.` : "This edition has no highlights. Each edition lists the few releases and shifts that mattered most that week, each with its source.")}</div>`);
   const fresh = tools.filter(t => t.status === "new").length;
   document.getElementById("stats").innerHTML = [
     [tools.length, "tools tracked"], [cats.length, "stack layers"], [D.rings.length, "maturity rings"],

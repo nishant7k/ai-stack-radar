@@ -49,6 +49,8 @@ Every Monday morning (UK time) a Claude cloud agent publishes a new numbered edi
 
 The agent's full instructions are in [`docs/refresh-brief.md`](docs/refresh-brief.md). To see what changed in any week, or why, read that week's pull request. A quiet week with no changes is a normal outcome, and still gets its own edition.
 
+**If a Monday run fails:** a freshness check ([`.github/workflows/freshness.yml`](.github/workflows/freshness.yml)) runs every Tuesday and opens an issue if the live edition is more than 8 days old, then closes it once a fresh edition is live. Until then the page shows "Last updated" rather than a missed "Next edition" date.
+
 **Past editions:** every edition stays online at [`/archive/`](https://nishant7k.github.io/ai-stack-radar/archive/), each as a working copy of the page as it was published, so you can compare how the stack has moved.
 
 ## Suggest a tool or a ring change
@@ -100,6 +102,7 @@ Open the page through the local server, not by double-clicking `index.html`: bro
 | `scripts/` | Edition switch-over, signal collector, validator and share-image renderer |
 | `docs/refresh-brief.md` | Instructions for the weekly research agent |
 | `.github/workflows/weekly-update.yml` | Manual, stats-only run of the collector (opens a PR) |
+| `.github/workflows/freshness.yml` | Tuesday check that the weekly edition was published |
 
 ## One-time GitHub setup
 

@@ -72,7 +72,7 @@ Rules:
 
 1. Create branch `radar/edition-<NN>` (the new edition number) and commit everything that changed:
    `archive/`, `data/radar.json`, `data/metrics/`, `reports/` and `assets/ai-stack-radar.png`,
-   with message `Radar edition <NN> · <today>`.
+   with message `Radar edition <NN> · <date>`, where `<date>` is the edition's `updated` value (the scheduled Monday, which step 1 set even if you run later in the week).
 2. Open a pull request with the same title whose body is a changelog:
    - each added, moved and removed tool with one line of reasoning and source links,
    - any changed shift cards,

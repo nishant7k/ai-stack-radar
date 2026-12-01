@@ -1,0 +1,42 @@
+name: Edition freshness check
+
+# Editions are published every Monday by a Claude cloud scheduled task (see docs/refresh-brief.md).
+# This check runs on Tuesdays and opens an issue (which emails the owner) if the live edition
+# is more than 8 days old, i.e. Monday's run did not publish. It closes the issue once fresh again.
+on:
+  schedule:
+    - cron: "0 9 * * 2"     # Tuesdays 09:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check edition age
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          updated=$(python3 -c "import json;print(json.load(open('data/radar.json'))['updated'])")
+          edition=$(python3 -c "import json;print(json.load(open('data/radar.json'))['edition'])")
+          age=$(( ( $(date -u +%s) - $(date -u -d "$updated" +%s) ) / 86400 ))
+          echo "Edition $edition dated $updated is $age days old"
+          title="Weekly radar edition is overdue"
+          open=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number')
+          if [ "$age" -gt 8 ]; then
+            body="The live radar is still **Edition $edition** dated **$updated** ($age days old), so Monday's scheduled run did not publish a new edition.
+
+          What to check:
+          1. The run log of the Claude scheduled task *AI Builder's Radar · weekly edition* at https://claude.ai/code/routines (usage limits, GitHub access, or a validation failure).
+          2. Open pull requests named *Radar edition …* that were not merged.
+
+          Fix the cause, then use **Run now** on the scheduled task. This issue closes itself once a fresh edition is live."
+            if [ -z "$open" ]; then gh issue create --title "$title" --body "$body"; else gh issue comment "$open" --body "Still overdue: Edition $edition, $age days old."; fi
+          elif [ -n "$open" ]; then
+            gh issue close "$open" --comment "Edition $edition dated $updated is live. Closing."
+          fi

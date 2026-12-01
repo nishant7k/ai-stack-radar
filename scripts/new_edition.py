@@ -1,6 +1,8 @@
 """Start a new weekly edition: archive the current one, then bump the edition.
 
 Usage:  python scripts/new_edition.py [--date YYYY-MM-DD]
+Editions are dated the Monday of the current week (the scheduled publish day), even when
+the run happens later in the week, so dates always line up with the weekly schedule.
 
 1. Copies the current edition, as a complete working page, to archive/<its date>/
    (index.html, data/radar.json, data/metrics/latest.json, icons).
@@ -18,6 +20,13 @@ ROOT = Path(__file__).resolve().parent.parent
 RADAR = ROOT / "data" / "radar.json"
 ARCHIVE = ROOT / "archive"
 COPY = ["index.html", "data/radar.json", "data/metrics/latest.json", "assets/favicon.svg", "assets/icon-180.png"]
+
+
+def publish_monday(today=None) -> str:
+    """Editions are dated the Monday they are scheduled for, so a late or re-run
+    catch-up (say on Tuesday) still produces that week's Monday edition."""
+    today = today or date.today()
+    return (today - timedelta(days=today.weekday())).isoformat()
 
 
 def period(updated: str):
@@ -84,7 +93,7 @@ a{{color:inherit;text-decoration:none}}
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--date", default=date.today().isoformat(), help="date of the new edition")
+    ap.add_argument("--date", default=publish_monday(), help="date of the new edition (default: this week's Monday)")
     a = ap.parse_args()
     radar = json.loads(RADAR.read_text())
     old, new = radar["updated"], a.date
