@@ -1,12 +1,16 @@
 {
   "title": "AI Builder's Radar",
   "author": "Nishant Kumar",
-  "updated": "2026-11-30",
-  "edition": 2,
+  "updated": "2026-12-07",
+  "edition": 3,
   "highlights": [
     {
-      "text": "Vercel's eve, an open-source framework for durable backend agents, shipped six releases in about ten days (1.2 to 1.6.1), adding sandboxes, channels and evals.",
-      "url": "https://github.com/vercel/eve/releases"
+      "text": "Claude Managed Agents arrived on Amazon Bedrock in preview on 1 Dec, with AWS running the service and billing through IAM.",
+      "url": "https://claude.com/blog/claude-managed-agents-for-amazon-bedrock"
+    },
+    {
+      "text": "Akamai announced Agent Security to inventory and monitor enterprise agents across Bedrock, Vertex AI and others; sales start in Q1 2027.",
+      "url": "https://www.akamai.com/newsroom/press-release/akamai-helps-safeguard-enterprise-ai-agents-with-new-agent-security-solution"
     }
   ],
   "rings": [
@@ -1160,7 +1164,7 @@
       "github": "vercel/eve",
       "pypi": null,
       "npm": "eve",
-      "status": "new"
+      "status": null
     }
   ],
   "shifts": [
