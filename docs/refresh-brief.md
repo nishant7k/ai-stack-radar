@@ -68,9 +68,11 @@ Rules:
 
 1. `python3 scripts/validate_radar.py` must print `OK`. If it fails, fix the data and rerun.
    Never edit the validator or its limits.
-2. Regenerate the share image:
-   `pip install playwright && python3 -m playwright install --with-deps chromium && python3 scripts/render_png.py`.
-   If the browser cannot be installed, skip this step and say so in the PR.
+2. Regenerate the share image. Chromium is pre-installed in the cloud environment, so use it:
+   `pip install -q playwright && python3 scripts/render_png.py --chrome /opt/pw-browsers/chromium`.
+   (Do not run `playwright install`: it can fail or pick a different version.) If that path is
+   missing, fall back to `python3 -m playwright install --with-deps chromium` and run
+   `python3 scripts/render_png.py`. If the image still cannot be made, skip it and say so in the PR.
 
 ## 6. Publish
 
@@ -86,3 +88,11 @@ Rules:
    If you cannot open or merge pull requests from this environment, push the commit
    directly to `main` instead and put the changelog in the commit message body.
 4. Finish with a short summary of what changed and the PR or commit link.
+
+## 7. Owner email: LinkedIn highlights
+
+The final email always includes a section "LinkedIn highlights" with 3 to 5 short plain-text
+bullets the owner can paste into a post: the week's highlights (with their source links), any
+tools added, moved or removed and why, and one line on the biggest trend (from the `shifts` cards).
+Only facts already in `data/radar.json` or this week's sources; no hype words, no invented numbers.
+End the section with the live page link. If it was a quiet week, say so honestly in one bullet.
