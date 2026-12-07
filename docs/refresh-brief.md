@@ -89,10 +89,20 @@ Rules:
    directly to `main` instead and put the changelog in the commit message body.
 4. Finish with a short summary of what changed and the PR or commit link.
 
-## 7. Owner email: LinkedIn highlights
+## 7. Owner email: LinkedIn post draft
 
-The final email always includes a section "LinkedIn highlights" with 3 to 5 short plain-text
-bullets the owner can paste into a post: the week's highlights (with their source links), any
-tools added, moved or removed and why, and one line on the biggest trend (from the `shifts` cards).
-Only facts already in `data/radar.json` or this week's sources; no hype words, no invented numbers.
-End the section with the live page link. If it was a quiet week, say so honestly in one bullet.
+The final email always ends with a section "LINKEDIN POST (ready to paste)": one complete post,
+not bullet fragments. Write it in the author's first-person voice: warm, curious, plain and
+practical, with feeling but no hype words and no clickbait. Structure:
+
+1. A hook line that names the week's biggest development and why a builder should care.
+2. "This week in the stack": 2 to 4 short lines, one per highlight, each starting with an emoji
+   and followed by its source link (the same facts as the `highlights` in `data/radar.json`).
+3. "On the radar": the tools added, moved or removed and the reason, or an honest
+   "quiet week, nothing moved ring" when none did.
+4. One takeaway sentence drawn from the `shifts` cards, as the author's own view.
+5. A closing question to invite replies, then the live page link
+   https://nishant7k.github.io/ai-stack-radar/ and 3 to 5 hashtags.
+
+Keep it under 1,300 characters. Use only facts in `data/radar.json` or this week's sources;
+never invent numbers, quotes or links.
