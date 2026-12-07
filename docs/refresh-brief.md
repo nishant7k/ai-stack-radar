@@ -19,9 +19,13 @@ Never edit or delete anything under `archive/` by hand.
 ## 2. Gather evidence
 
 1. Read `data/radar.json` and `README.md` to learn the 8 categories, 3 rings and current tools.
-2. Run `python3 scripts/collect_signals.py` (set `GITHUB_TOKEN` if one is available).
-   It writes `data/metrics/latest.json` and `reports/latest.md` with stars, downloads,
-   suggested reviews and fast-growing new repos. Keep these files; the page uses the metrics.
+2. Metrics are collected by the GitHub Actions workflow `collect-metrics.yml` (Mondays 05:00 UTC),
+   because this environment cannot reach other GitHub repositories. Run `git pull` and check that
+   `data/metrics/latest.json` is dated within the last 3 days and has tools; `reports/latest.md`
+   has the stars, downloads and suggested reviews. Do **not** run `collect_signals.py` here.
+   If the metrics are stale or empty, publish the edition anyway, say so in the PR and the final
+   email ("metrics not refreshed: check the Collect weekly metrics workflow"), and do not overwrite
+   the metrics files.
 3. Search the web for the **last 7–10 days** in each category: major releases, new agent
    frameworks or SDKs from large vendors, deprecations, acquisitions, licence changes,
    security incidents, and protocol or standard updates. Prefer primary sources
