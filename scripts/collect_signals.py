@@ -77,6 +77,7 @@ def npm_week(pkg):
 
 def collect(radar):
     out, errors = {}, []
+    streak = 0
     for t in radar["tools"]:
         m = {}
         try:
@@ -90,8 +91,13 @@ def collect(radar):
                               npm_week(t["npm"]) if t.get("npm") else None) if x is not None]
             if dl:
                 m["downloads_week"] = sum(dl)
+            streak = 0
         except Exception as e:  # keep going; report what failed
             errors.append(f"{t['name']}: {e}")
+            streak += 1
+            if streak >= 5:  # e.g. 403 on every repo: fail fast instead of retrying ~90 tools
+                errors.append("aborted after 5 consecutive failures (network or access problem)")
+                break
         if m:
             out[t["id"]] = m
     return out, errors

@@ -19,9 +19,13 @@ Never edit or delete anything under `archive/` by hand.
 ## 2. Gather evidence
 
 1. Read `data/radar.json` and `README.md` to learn the 8 categories, 3 rings and current tools.
-2. Run `python3 scripts/collect_signals.py` (set `GITHUB_TOKEN` if one is available).
-   It writes `data/metrics/latest.json` and `reports/latest.md` with stars, downloads,
-   suggested reviews and fast-growing new repos. Keep these files; the page uses the metrics.
+2. Metrics are collected by the GitHub Actions workflow `collect-metrics.yml` (Mondays 05:00 UTC),
+   because this environment cannot reach other GitHub repositories. Run `git pull` and check that
+   `data/metrics/latest.json` is dated within the last 3 days and has tools; `reports/latest.md`
+   has the stars, downloads and suggested reviews. Do **not** run `collect_signals.py` here.
+   If the metrics are stale or empty, publish the edition anyway, say so in the PR and the final
+   email ("metrics not refreshed: check the Collect weekly metrics workflow"), and do not overwrite
+   the metrics files.
 3. Search the web for the **last 7–10 days** in each category: major releases, new agent
    frameworks or SDKs from large vendors, deprecations, acquisitions, licence changes,
    security incidents, and protocol or standard updates. Prefer primary sources
@@ -64,9 +68,11 @@ Rules:
 
 1. `python3 scripts/validate_radar.py` must print `OK`. If it fails, fix the data and rerun.
    Never edit the validator or its limits.
-2. Regenerate the share image:
-   `pip install playwright && python3 -m playwright install --with-deps chromium && python3 scripts/render_png.py`.
-   If the browser cannot be installed, skip this step and say so in the PR.
+2. Regenerate the share image. Chromium is pre-installed in the cloud environment, so use it:
+   `pip install -q playwright && python3 scripts/render_png.py --chrome /opt/pw-browsers/chromium`.
+   (Do not run `playwright install`: it can fail or pick a different version.) If that path is
+   missing, fall back to `python3 -m playwright install --with-deps chromium` and run
+   `python3 scripts/render_png.py`. If the image still cannot be made, skip it and say so in the PR.
 
 ## 6. Publish
 
@@ -82,3 +88,11 @@ Rules:
    If you cannot open or merge pull requests from this environment, push the commit
    directly to `main` instead and put the changelog in the commit message body.
 4. Finish with a short summary of what changed and the PR or commit link.
+
+## 7. Owner email: LinkedIn highlights
+
+The final email always includes a section "LinkedIn highlights" with 3 to 5 short plain-text
+bullets the owner can paste into a post: the week's highlights (with their source links), any
+tools added, moved or removed and why, and one line on the biggest trend (from the `shifts` cards).
+Only facts already in `data/radar.json` or this week's sources; no hype words, no invented numbers.
+End the section with the live page link. If it was a quiet week, say so honestly in one bullet.
