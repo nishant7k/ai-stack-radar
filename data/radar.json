@@ -1,16 +1,16 @@
 {
   "title": "AI Builder's Radar",
   "author": "Nishant Kumar",
-  "updated": "2026-12-07",
-  "edition": 3,
+  "updated": "2026-12-14",
+  "edition": 4,
   "highlights": [
     {
-      "text": "Claude Managed Agents arrived on Amazon Bedrock in preview on 1 Dec, with AWS running the service and billing through IAM.",
-      "url": "https://claude.com/blog/claude-managed-agents-for-amazon-bedrock"
+      "text": "AWS previewed IAM for Agents and Greenlight at re:Invent: per-agent identities and rules enforced outside the agent, so least-privilege access gets easier.",
+      "url": "https://geekwire.com/2026/with-greenlight-aws-is-using-math-to-keep-ai-agents-from-going-rogue"
     },
     {
-      "text": "Akamai announced Agent Security to inventory and monitor enterprise agents across Bedrock, Vertex AI and others; sales start in Q1 2027.",
-      "url": "https://www.akamai.com/newsroom/press-release/akamai-helps-safeguard-enterprise-ai-agents-with-new-agent-security-solution"
+      "text": "Google says agents must reach Workspace data through its MCP servers or CLI, not REST APIs, with enforcement from 1 Feb 2027; plan the move now.",
+      "url": "https://workspace.google.com/blog/product-announcements/built-for-trust-and-control-new-ai-agent-protections-and-developer-tools-in-google-workspace"
     }
   ],
   "rings": [
