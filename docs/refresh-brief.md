@@ -68,7 +68,7 @@ Rules:
 
 1. `python3 scripts/validate_radar.py` must print `OK`. If it fails, fix the data and rerun.
    Never edit the validator or its limits.
-2. Regenerate the share image. Chromium is pre-installed in the cloud environment, so use it:
+2. Regenerate the share images (2D and 3D; one command makes both). Chromium is pre-installed in the cloud environment, so use it:
    `pip install -q playwright && python3 scripts/render_png.py --chrome /opt/pw-browsers/chromium`.
    (Do not run `playwright install`: it can fail or pick a different version.) If that path is
    missing, fall back to `python3 -m playwright install --with-deps chromium` and run
@@ -77,7 +77,7 @@ Rules:
 ## 6. Publish
 
 1. Create branch `radar/edition-<NN>` (the new edition number) and commit everything that changed:
-   `archive/`, `data/radar.json`, `data/metrics/`, `reports/` and `assets/ai-stack-radar.png`,
+   `archive/`, `data/radar.json`, `data/metrics/`, `reports/`, `assets/ai-stack-radar.png` and `assets/ai-stack-radar-3d.png`,
    with message `Radar edition <NN> · <date>`, where `<date>` is the edition's `updated` value (the scheduled Monday, which step 1 set even if you run later in the week).
 2. Open a pull request with the same title whose body is a changelog:
    - each added, moved and removed tool with one line of reasoning and source links,
