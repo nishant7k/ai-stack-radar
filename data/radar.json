@@ -1,16 +1,16 @@
 {
   "title": "AI Builder's Radar",
   "author": "Nishant Kumar",
-  "updated": "2026-12-14",
-  "edition": 4,
+  "updated": "2026-12-21",
+  "edition": 5,
   "highlights": [
     {
-      "text": "AWS previewed IAM for Agents and Greenlight at re:Invent: per-agent identities and rules enforced outside the agent, so least-privilege access gets easier.",
-      "url": "https://geekwire.com/2026/with-greenlight-aws-is-using-math-to-keep-ai-agents-from-going-rogue"
+      "text": "Bloom Security reports that agent skills can point at unclaimed package names, so whoever registers the name runs code on the agent's machine. No exploitation reported yet.",
+      "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-skill-rotsquatting-agent-supply-chain-2026/"
     },
     {
-      "text": "Google says agents must reach Workspace data through its MCP servers or CLI, not REST APIs, with enforcement from 1 Feb 2027; plan the move now.",
-      "url": "https://workspace.google.com/blog/product-announcements/built-for-trust-and-control-new-ai-agent-protections-and-developer-tools-in-google-workspace"
+      "text": "The Agentic AI Foundation's one-year review cites its member survey: 51% run agentic AI in production at scale and 89% use or are evaluating MCP.",
+      "url": "https://aaif.io/blog/aaif-turns-one-the-people-building-the-internet-of-agents"
     }
   ],
   "rings": [
