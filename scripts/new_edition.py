@@ -5,7 +5,8 @@ Editions are dated the Monday of the current week (the scheduled publish day), e
 the run happens later in the week, so dates always line up with the weekly schedule.
 
 1. Copies the current edition, as a complete working page, to archive/<its date>/
-   (index.html, data/radar.json, data/metrics/latest.json, icons).
+   (index.html, 2d.html, data/radar.json, data/metrics/latest.json, icons). The 3D library is
+   shared: the archived page loads it from the site's own assets/vendor/.
 2. Updates archive/index.json and regenerates the archive/index.html listing.
 3. Bumps data/radar.json: edition + 1, updated = today, every status reset to null,
    and this week's highlights emptied for the new edition.
@@ -19,7 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 RADAR = ROOT / "data" / "radar.json"
 ARCHIVE = ROOT / "archive"
-COPY = ["index.html", "data/radar.json", "data/metrics/latest.json", "assets/favicon.svg", "assets/icon-180.png"]
+COPY = ["index.html", "2d.html", "data/radar.json", "data/metrics/latest.json", "assets/favicon.svg", "assets/icon-180.png"]
 
 
 def publish_monday(today=None) -> str:
@@ -109,6 +110,8 @@ def main():
             if src.exists():
                 (dest / rel).parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(src, dest / rel)
+        page = dest / "index.html"
+        page.write_text(page.read_text().replace('src="assets/vendor/', 'src="../../assets/vendor/'))
         print(f"Archived edition {radar['edition']} to archive/{old}/")
 
     idx_path = ARCHIVE / "index.json"

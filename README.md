@@ -4,7 +4,9 @@ A curated, weekly-refreshed map of the AI agent stack: **about 90 tools across 8
 
 **Live radar:** https://nishant7k.github.io/ai-stack-radar
 
-![AI Builder's Radar](assets/ai-stack-radar.png)
+[![AI Builder's Radar in 3D](assets/ai-stack-radar-3d.png)](https://nishant7k.github.io/ai-stack-radar)
+
+Prefer a flat map? Open the [2D radar](https://nishant7k.github.io/ai-stack-radar/2d.html).
 
 ## The layers
 
@@ -29,12 +31,13 @@ Placements are my own view as an architect working on enterprise AI modernisatio
 
 ## Using the radar
 
-- **Hover or click a tool**, in the lists or on the map, to spotlight it and see what it does, with live GitHub stars and weekly downloads.
+- **Spin the 3D radar** by dragging it, and zoom by scrolling or pinching. The higher the tier, the more proven the tool; the taller the pin, the more GitHub stars.
+- **Click a tool**, in the list or on the radar, to fly to it and see what it does, with GitHub stars and weekly downloads.
 - **Share a tool:** clicking adds it to the address, e.g. [`#langgraph`](https://nishant7k.github.io/ai-stack-radar/#langgraph). The link opens with that tool spotlighted.
-- **Filter** by layer (the coloured buttons), by maturity (click a ring card), or search by name.
-- The **edition card** (top right) shows the edition number, the week it covers and when the next one is due. **All editions ☰** opens a side menu of every edition, with what changed in each.
-- **This week in the stack** (near the bottom) lists the 2–4 developments that mattered most that week, each linked to its source.
-- Markers: ◉ new this edition · ▲ moved in · ▼ moved out.
+- **Filter** by layer, by maturity ring, or search by name.
+- **2D radar** (top right) opens the flat map, with every tool listed beside it. Its **edition card** shows the edition number, the week it covers and when the next one is due. **All editions ☰** opens a side menu of every edition, with what changed in each.
+- **This week in the stack** lists the 2–4 developments that mattered most that week, each linked to its source.
+- Markers on the 2D radar: ◉ new this edition · ▲ moved in · ▼ moved out.
 
 ## How it stays current
 
@@ -45,7 +48,7 @@ Every Monday morning (UK time) a Claude cloud agent publishes a new numbered edi
 3. researches the past week in each layer from primary sources: releases, launches, deprecations, standards;
 4. updates [`data/radar.json`](data/radar.json): new tools, ring moves, the week's sourced highlights and the "shifts" cards;
 5. must pass [`scripts/validate_radar.py`](scripts/validate_radar.py), which caps each edition at 5 additions, 3 removals and 5 ring moves (one ring at a time), checks every entry and confirms last week was archived;
-6. re-renders the share image (`scripts/render_png.py`), then opens and merges a pull request titled **Radar edition &lt;NN&gt; · &lt;date&gt;** with every change and its sources.
+6. re-renders the share images (`scripts/render_png.py`), then opens and merges a pull request titled **Radar edition &lt;NN&gt; · &lt;date&gt;** with every change and its sources.
 
 The agent's full instructions are in [`docs/refresh-brief.md`](docs/refresh-brief.md). To see what changed in any week, or why, read that week's pull request. A quiet week with no changes is a normal outcome, and still gets its own edition.
 
@@ -86,7 +89,7 @@ python3 scripts/collect_signals.py    # optional: GITHUB_TOKEN=… for higher ra
 python3 scripts/new_edition.py        # start a new edition (archives the current one)
 python3 scripts/validate_radar.py     # check data/radar.json
 pip install playwright && python -m playwright install chromium
-python3 scripts/render_png.py         # writes assets/ai-stack-radar.png
+python3 scripts/render_png.py         # writes the 2D and 3D images in assets/
 ```
 
 Open the page through the local server, not by double-clicking `index.html`: browsers block a page opened as a file from loading `data/radar.json`.
@@ -95,7 +98,9 @@ Open the page through the local server, not by double-clicking `index.html`: bro
 
 | Path | What it is |
 |---|---|
-| `index.html` | The whole site: layout, styles and radar drawing |
+| `index.html` | The 3D radar, the default page |
+| `2d.html` | The flat 2D radar |
+| `assets/vendor/` | three.js, the 3D library, kept in the repo so the page needs no outside script |
 | `data/radar.json` | Tools, rings, categories and "shifts" (the only file a new edition edits) |
 | `data/metrics/`, `reports/` | Weekly signals and reports, written by the collector |
 | `archive/` | Every past edition as a working page (`archive/<date>/`), plus the Past editions list |
