@@ -84,6 +84,7 @@ canvas.drag{cursor:grabbing}canvas.point{cursor:pointer}
 #cta{top:18px;right:18px;justify-content:flex-end}
 #view{bottom:18px;right:18px;justify-content:flex-end}
 #hint{position:absolute;left:20px;bottom:22px;color:var(--mut);font-size:14px;max-width:300px;pointer-events:none}
+#visits{position:absolute;top:18px;left:20px;padding:5px 12px;border-radius:999px;border:1px solid var(--line2);background:rgba(18,20,26,.86);color:var(--mut);font-size:13px;font-weight:600;white-space:nowrap;pointer-events:none}
 #msg{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:30px;color:var(--mut)}
 @media(max-width:1180px){body{grid-template-columns:320px minmax(0,1fr)}#hint{max-width:210px}}
 @media(max-width:860px){
@@ -91,9 +92,11 @@ canvas.drag{cursor:grabbing}canvas.point{cursor:pointer}
   main{order:-1}aside{border:0;border-top:1px solid var(--line);padding:18px 16px 30px}
   h1{font-size:26px}h2{font-size:25px}
   #cta{top:10px;right:10px}#view{bottom:10px;right:10px}#hint{display:none}
+  #visits{top:18px;left:10px;padding:3px 9px;font-size:12px}
   .sector{font-size:13px;padding:6px}
   .btn{padding:0 13px}
 }
+@media(max-width:359px){#visits{top:62px}}
 /* export mode: a still 1200x630 share image, made by scripts/render_png.py */
 #card{display:none}
 .export aside,.export .bar,.export #hint{display:none}
@@ -123,6 +126,7 @@ body.export{grid-template-columns:minmax(0,1fr)}
   <canvas id="c" tabindex="0" aria-label="3D radar. Drag or use the arrow keys to turn it, click a pin to open a tool. Every tool is also in the list."></canvas>
   <div id="labels"></div>
   <p id="hint">Drag to spin, scroll to zoom, click a pin. The shortest pins have no GitHub repo tracked.</p>
+  <p id="visits" hidden></p>
   <div class="bar" id="cta">
     <a class="btn" id="flat" href="2d.html">2D radar</a>
     <a class="btn main" href="https://github.com/nishant7k/ai-stack-radar" target="_blank" rel="noopener">Star on GitHub</a>
@@ -447,6 +451,19 @@ function start(D, M) {
   }
 }
 }
+</script>
+<script>
+// Total visits, from GoatCounter (it can lag by up to 4 hours). The badge stays hidden if
+// the count can't be loaded.
+if (!new URLSearchParams(location.search).has("export"))
+  fetch("https://ai-stack-radar.goatcounter.com/counter/TOTAL.json")
+    .then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(d => {
+      const el = document.getElementById("visits"), n = +String(d.count).replace(/\D/g, "");
+      el.textContent = n.toLocaleString("en-GB") + (n === 1 ? " visit" : " visits");
+      el.hidden = false;
+    })
+    .catch(() => {});
 </script>
 <script data-goatcounter="https://ai-stack-radar.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>

@@ -134,6 +134,8 @@ g.blip[data-id],.it{transition:transform .2s ease,opacity .25s,filter .25s}
 .footer{margin:8px -28px 0;padding:22px 28px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:13.5px;color:var(--dim)}
 .footer b{color:var(--ink)}.footer a{color:var(--mut);text-decoration-color:rgba(255,255,255,.25);text-underline-offset:3px}.footer a:hover{color:#fff}
 .footer .tag{font-weight:700;letter-spacing:.4px;background:linear-gradient(90deg,#2dd4bf,#60a5fa,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:15px}
+#visits{position:fixed;right:18px;bottom:18px;z-index:5;padding:5px 12px;border-radius:999px;border:1px solid var(--line2);background:rgba(18,20,26,.94);color:var(--mut);font-size:13px;font-weight:600;white-space:nowrap;pointer-events:none}
+#visits[hidden]{display:none}
 #tip{position:fixed;z-index:10;max-width:330px;background:rgba(20,22,29,.96);backdrop-filter:blur(8px);border:1px solid var(--line2);color:#d4d9e3;border-radius:14px;padding:15px 17px;font-size:13px;line-height:1.55;box-shadow:0 20px 50px rgba(0,0,0,.6);display:none}
 #tip h4{font-size:16px;color:#fff;margin-bottom:3px}
 #tip .k{font-size:10.5px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:6px}
@@ -162,6 +164,7 @@ g.blip[data-id],.it{transition:transform .2s ease,opacity .25s,filter .25s}
   .radar{margin:0 -14px}
   .rg .t{flex-basis:58px}
   .footer{margin:8px -16px 0;padding:20px 16px}
+  #visits{position:static}
 }
 /* export mode: fixed 1600px canvas for the LinkedIn PNG */
 body.export{width:1600px;max-width:none;padding:36px 36px 0}
@@ -206,6 +209,7 @@ body.export .footer{margin:8px -36px 0;padding:22px 36px}
 <div class="footer">
   <div id="credit"></div>
   <div class="tag">Build · Orchestrate · Observe · Secure</div>
+  <span id="visits" hidden></span>
 </div>
 <div id="tip"></div>
 <div class="scrim" id="scrim"></div>
@@ -483,6 +487,19 @@ function render(D, M) {
   chips.addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; active = active === b.dataset.c ? null : b.dataset.c; apply(); });
 }
 load();
+</script>
+<script>
+// Total visits, from GoatCounter (it can lag by up to 4 hours). The badge stays hidden if
+// the count can't be loaded.
+if (!new URLSearchParams(location.search).has("export"))
+  fetch("https://ai-stack-radar.goatcounter.com/counter/TOTAL.json")
+    .then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(d => {
+      const el = document.getElementById("visits"), n = +String(d.count).replace(/\D/g, "");
+      el.textContent = n.toLocaleString("en-GB") + (n === 1 ? " visit" : " visits");
+      el.hidden = false;
+    })
+    .catch(() => {});
 </script>
 <script data-goatcounter="https://ai-stack-radar.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
