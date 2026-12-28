@@ -89,10 +89,61 @@ Rules:
    directly to `main` instead and put the changelog in the commit message body.
 4. Finish with a short summary of what changed and the PR or commit link.
 
-## 7. Owner email: LinkedIn highlights
+## 7. Owner email: the LinkedIn post
 
-The final email always includes a section "LinkedIn highlights" with 3 to 5 short plain-text
-bullets the owner can paste into a post: the week's highlights (with their source links), any
-tools added, moved or removed and why, and one line on the biggest trend (from the `shifts` cards).
-Only facts already in `data/radar.json` or this week's sources; no hype words, no invented numbers.
-End the section with the live page link. If it was a quiet week, say so honestly in one bullet.
+The final email carries a finished LinkedIn post the owner can publish without editing. Send it as
+**attachments**, because Gmail rewrites links in the email body and breaks them when copied.
+Write these files in `/tmp/linkedin/` (never commit them to the repository):
+
+| File | Contents |
+|---|---|
+| `linkedin-post.txt` | The post and nothing else: no title, notes or instructions |
+| `linkedin-first-comment.txt` | "Sources for this week's post:" and one `name: link` line per source |
+| `linkedin-image.png` | A copy of `assets/ai-stack-radar-3d.png` |
+
+### Write the post
+
+Write as the author: an architect working on enterprise AI modernisation, talking to people who
+build with AI. First person, plain and practical. It is a post with a point of view, not a changelog.
+
+1. **Opening line:** the most useful or surprising thing from the week, for someone who has never
+   heard of the radar. LinkedIn hides the rest behind "see more", so do not open with the edition
+   number, "This week in AI" or a greeting.
+2. **Lead story:** what happened, who it affects and what to do about it.
+3. **One or two more stories**, two or three sentences each, starting with "→ ". Choose ones that
+   connect to the lead, and say what connects them. If nothing honestly does, use the lead alone.
+4. **The takeaway:** the author's view of what builders should check or change, as advice or up to
+   three numbered questions.
+5. **The radar:** one or two sentences on what it is and what was added, moved or removed and why,
+   then https://nishant7k.github.io/ai-stack-radar/, the only link in the post.
+6. **Closing question** that a practitioner could answer from experience.
+7. Three relevant hashtags on the last line.
+
+Rules:
+- 1,200 to 2,000 characters, in short paragraphs with a blank line between them.
+- LinkedIn shows plain text: no Markdown, HTML, HTML entities (`&#39;`) or Unicode "bold" letters.
+- Pick from the past week's wider AI news, not only `highlights`, if it matters to people building
+  agents. Every fact needs a source from this week's research, listed in the first comment.
+- Open the primary source for every story. For a security fix, read all related advisories and name
+  the versions that fix the whole set. If a source would not open, leave that story out of the post.
+- Do not invent opinions about named people or companies, personal experiences, clients or numbers.
+  No hype words, and no "game changer" or "the future is here".
+- Vary the opening and the shape from week to week. In a quiet week, write about one trend from the
+  `shifts` cards, or one tool on the radar and when to use it, and do not pretend it is news.
+
+### Check and send
+
+1. Run `grep -nE '&#|&amp;|google\.com/url|\*\*|\]\(' /tmp/linkedin/*.txt`: it must print nothing.
+   Check the length with `wc -m /tmp/linkedin/linkedin-post.txt`.
+2. Attach all three files to the one final email with `send_message`'s `attachments`. For each,
+   set `filename`, `mimeType` (`text/plain` or `image/png`) and `content` as a file reference:
+   `sha256:<the file's sha256sum>:<absolute path>`.
+3. In the email body, replace any LinkedIn bullets with a section "LINKEDIN POST" saying:
+   paste `linkedin-post.txt`, add `linkedin-image.png`, then post `linkedin-first-comment.txt`
+   as the first comment. Put anything the owner should check first in this section too.
+4. If file references are refused, send the two text files as base64 and leave the image out, with
+   its link: https://nishant7k.github.io/ai-stack-radar/assets/ai-stack-radar-3d.png. If attachments
+   fail altogether, put the post in the email body and say that its links need checking.
+   Never send a second email.
+
+If the edition was not published, do not send a post.
