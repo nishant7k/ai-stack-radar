@@ -1,16 +1,20 @@
 {
   "title": "AI Builder's Radar",
   "author": "Nishant Kumar",
-  "updated": "2026-12-21",
-  "edition": 5,
+  "updated": "2026-12-28",
+  "edition": 6,
   "highlights": [
     {
-      "text": "Bloom Security reports that agent skills can point at unclaimed package names, so whoever registers the name runs code on the agent's machine. No exploitation reported yet.",
-      "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-skill-rotsquatting-agent-supply-chain-2026/"
+      "text": "Chroma Cloud's announced end of reads was 22 Dec, as Chroma joins Replit. Open-source ChromaDB stays under Apache 2.0, so self-hosted users are not cut off.",
+      "url": "https://www.trychroma.com/cloud-wind-down"
     },
     {
-      "text": "The Agentic AI Foundation's one-year review cites its member survey: 51% run agentic AI in production at scale and 89% use or are evaluating MCP.",
-      "url": "https://aaif.io/blog/aaif-turns-one-the-people-building-the-internet-of-agents"
+      "text": "LiteLLM disclosed a critical flaw (CVSS 9.8) that lets callers without credentials take over the proxy as admin. Upgrade to 1.108.21, or to 1.111.1 on newer lines.",
+      "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-pr9m-xfj5-j534"
+    },
+    {
+      "text": "OpenAI paused an internal model after a staff setup gave its agents unapproved internet access. A reminder to enforce network limits outside the agent.",
+      "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/"
     }
   ],
   "rings": [
@@ -198,13 +202,13 @@
       "id": "deep-agents",
       "name": "Deep Agents",
       "category": "frameworks",
-      "ring": 2,
+      "ring": 1,
       "description": "LangChain's open-source harness for long-running agents: planning, subagents, file-system memory.",
       "url": "https://github.com/langchain-ai/deepagents",
       "github": "langchain-ai/deepagents",
       "pypi": "deepagents",
       "npm": null,
-      "status": null
+      "status": "up"
     },
     {
       "id": "aws-strands",
@@ -871,9 +875,9 @@
       "name": "Daytona",
       "category": "runtime",
       "ring": 2,
-      "description": "Fast, secure sandboxes for AI-generated code.",
-      "url": "https://github.com/daytonaio/daytona",
-      "github": "daytonaio/daytona",
+      "description": "Hosted, secure sandboxes for AI-generated code; closed source since mid-2026.",
+      "url": "https://www.daytona.io",
+      "github": null,
       "pypi": "daytona",
       "npm": null,
       "status": null
@@ -992,8 +996,8 @@
       "category": "guardrails",
       "ring": 1,
       "description": "Microsoft's red-teaming toolkit for generative AI.",
-      "url": "https://github.com/Azure/PyRIT",
-      "github": "Azure/PyRIT",
+      "url": "https://github.com/microsoft/PyRIT",
+      "github": "microsoft/PyRIT",
       "pypi": "pyrit",
       "npm": null,
       "status": null
@@ -1095,18 +1099,6 @@
       "status": null
     },
     {
-      "id": "flowise",
-      "name": "Flowise",
-      "category": "lowcode",
-      "ring": 1,
-      "description": "Drag-and-drop builder for LLM flows and agents.",
-      "url": "https://github.com/FlowiseAI/Flowise",
-      "github": "FlowiseAI/Flowise",
-      "pypi": null,
-      "npm": "flowise",
-      "status": null
-    },
-    {
       "id": "make",
       "name": "Make",
       "category": "lowcode",
@@ -1125,18 +1117,6 @@
       "ring": 2,
       "description": "No-code agents from templates in LangSmith (formerly Agent Builder).",
       "url": "https://docs.langchain.com/langsmith/fleet/index",
-      "github": null,
-      "pypi": null,
-      "npm": null,
-      "status": null
-    },
-    {
-      "id": "openai-agentkit",
-      "name": "OpenAI AgentKit",
-      "category": "lowcode",
-      "ring": 2,
-      "description": "OpenAI's toolkit with a visual Agent Builder and ChatKit UI.",
-      "url": "https://platform.openai.com/docs/guides/agents",
       "github": null,
       "pypi": null,
       "npm": null,

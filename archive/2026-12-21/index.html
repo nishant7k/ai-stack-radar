@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050507">
+<title>AI Builder's Radar · Nishant Kumar</title>
+<meta name="description" content="The weekly AI agent stack radar as a rotating 3D model. Spin it, click a tool, see what it does and how widely it is used.">
+<meta property="og:title" content="AI Builder's Radar in 3D">
+<meta property="og:description" content="The weekly AI agent stack radar as a rotating 3D model. Spin it, click a tool, see what it does.">
+<meta property="og:image" content="https://nishant7k.github.io/ai-stack-radar/assets/ai-stack-radar-3d.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050507;--card:#0c0d12;--soft:#12141a;--raise:#1b1f29;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.18);--ink:#f5f7fb;--mut:#c2c9d6;--dim:#98a1b3;--link:#93c5fd}
+*{box-sizing:border-box;margin:0;min-width:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;display:grid;grid-template-columns:372px minmax(0,1fr);overflow:hidden;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;text-align:left}
+a{color:var(--link);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+[hidden]{display:none!important}
+
+aside{background:var(--card);border-right:1px solid var(--line);overflow-y:auto;padding:26px 22px 30px;height:100%;scrollbar-width:thin;scrollbar-color:#333a49 transparent}
+h1{text-wrap:balance;font-size:30px;line-height:1.08;font-weight:800;letter-spacing:-.8px}
+h2{font-size:28px;line-height:1.12;font-weight:800;letter-spacing:-.6px;overflow-wrap:anywhere}
+h3{font-size:16px;font-weight:700;margin:28px 0 8px}
+.sub{color:var(--mut);margin-top:8px}
+#q{width:100%;height:46px;margin:18px 0 12px;padding:0 14px;font-size:16px;border-radius:12px;border:1px solid var(--line2);background:var(--soft)}
+#q::placeholder{color:var(--dim)}
+#rings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#rings button{min-height:58px;padding:8px 10px;border-radius:12px;background:var(--soft);border:1px solid var(--line);font-weight:600;font-size:14px;line-height:1.3}
+#rings span{display:block;color:var(--dim);font-weight:500;font-size:13px}
+#rings button[aria-pressed=false]:hover{background:var(--raise)}
+#rings [aria-pressed=true]{background:#e8edf6;color:#0b0d12;border-color:#e8edf6}
+#rings [aria-pressed=true] span{color:#434b5a}
+#ringNote{color:var(--mut);font-size:14px;margin-top:8px}
+#list{margin-top:14px}
+.layer{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:6px 8px;border-radius:10px;font-weight:600}
+.layer:hover,.tool:hover{background:var(--raise)}
+.layer i,.tool i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--c)}
+.layer em,.tool em{font-style:normal;margin-left:auto;color:var(--dim);font-weight:500;font-size:13px;white-space:nowrap}
+.layer[aria-expanded=true]{background:var(--raise)}
+.tools{padding:4px 0 10px 24px}
+.tools p{color:var(--dim);font-size:13px;padding:8px 8px 2px}
+.tool{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:4px 8px;border-radius:10px}
+.tool i{width:8px;height:8px}
+.badge{font-size:13px;font-weight:600;color:var(--c)}
+.none{color:var(--mut);padding:14px 8px}
+#week p{color:var(--mut);padding:12px 0;border-top:1px solid var(--line);font-size:14px}
+.foot{margin-top:24px;padding-top:14px;border-top:1px solid var(--line);color:var(--dim);font-size:13px}
+.foot a{color:var(--mut)}
+
+.back{min-height:44px;color:var(--link);font-weight:600;margin:-8px 0 10px}
+.crumb{color:var(--c);font-weight:600;margin-bottom:6px}
+#detail .desc{font-size:17px;line-height:1.55;color:#dfe4ed;margin:14px 0 20px}
+dl{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid var(--line)}
+dl div{padding:14px 0}dl div+div{padding-left:16px;border-left:1px solid var(--line)}
+dt{color:var(--dim);font-size:13px}dd{margin:0;font-size:26px;font-weight:800;letter-spacing:-.5px;line-height:1.2}
+.nodata{border-block:1px solid var(--line);padding:14px 0;color:var(--mut);font-size:14px}
+.ringline{margin:16px 0;color:var(--mut);font-size:14px}.ringline b{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line2);background:rgba(18,20,26,.86);color:var(--ink);font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap}
+.btn:hover{background:var(--raise)}
+.btn.main{background:#f5f7fb;color:#0b0d12;border-color:#f5f7fb}.btn.main:hover{background:#fff}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.step{display:flex;justify-content:space-between;gap:8px;margin-top:22px}
+.step button{min-height:44px;color:var(--mut);font-size:14px}.step button:hover{color:var(--ink)}.step button:last-child{text-align:right}
+
+main{position:relative;height:100%;overflow:hidden;background:radial-gradient(70% 60% at 50% 46%,#141b2c,#090b12 62%,#050507)}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+canvas.drag{cursor:grabbing}canvas.point{cursor:pointer}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#labels>*{position:absolute;left:0;top:0;white-space:nowrap;will-change:transform}
+.name{font-size:13px;font-weight:600;line-height:20px;padding:0 7px;border-radius:6px;background:rgba(8,10,15,.74);color:#e8ecf4;opacity:0;transition:opacity .2s}
+.name.on{opacity:1}
+.name.hot{background:#f5f7fb;color:#0b0d12;font-size:15px;line-height:26px;padding:0 10px;z-index:3}
+.sector{pointer-events:auto;color:var(--c);font-weight:700;font-size:14px;line-height:1.2;padding:8px 10px;border-radius:8px;background:rgba(8,10,15,.5)}
+.sector:hover,.sector.on{background:rgba(8,10,15,.85)}
+.bar{position:absolute;display:flex;gap:8px;flex-wrap:wrap}
+#cta{top:18px;right:18px;justify-content:flex-end}
+#view{bottom:18px;right:18px;justify-content:flex-end}
+#hint{position:absolute;left:20px;bottom:22px;color:var(--mut);font-size:14px;max-width:300px;pointer-events:none}
+#visits{position:absolute;top:18px;left:20px;padding:5px 12px;border-radius:999px;border:1px solid var(--line2);background:rgba(18,20,26,.86);color:var(--mut);font-size:13px;font-weight:600;white-space:nowrap;pointer-events:none}
+#msg{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:30px;color:var(--mut)}
+@media(max-width:1180px){body{grid-template-columns:320px minmax(0,1fr)}#hint{max-width:210px}}
+@media(max-width:860px){
+  body{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(300px,54%) minmax(0,1fr)}
+  main{order:-1}aside{border:0;border-top:1px solid var(--line);padding:18px 16px 30px}
+  h1{font-size:26px}h2{font-size:25px}
+  #cta{top:10px;right:10px}#view{bottom:10px;right:10px}#hint{display:none}
+  #visits{top:18px;left:10px;padding:3px 9px;font-size:12px}
+  .sector{font-size:13px;padding:6px}
+  .btn{padding:0 13px}
+}
+@media(max-width:359px){#visits{top:62px}}
+/* export mode: a still 1200x630 share image, made by scripts/render_png.py */
+#card{display:none}
+.export aside,.export .bar,.export #hint{display:none}
+body.export{grid-template-columns:minmax(0,1fr)}
+.export #card{display:block;position:absolute;left:40px;top:34px;max-width:330px}
+.export #card b{display:block;font-size:46px;line-height:1.04;font-weight:800;letter-spacing:-1.4px}
+.export #card span{display:block;margin-top:12px;font-size:18px;color:var(--mut)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<aside id="panel" aria-label="Radar contents">
+  <div id="browse">
+    <h1>AI Builder's Radar in 3D</h1>
+    <p class="sub" id="edition">The AI agent stack, refreshed weekly.</p>
+    <p class="sub" id="editions"><a href="archive/">All editions</a></p>
+    <input id="q" type="search" placeholder="Search tools: MCP, vector, evals" aria-label="Search tools" autocomplete="off">
+    <div id="rings" role="group" aria-label="Filter by maturity"></div>
+    <p id="ringNote"></p>
+    <div id="list"></div>
+    <section id="week" hidden><h3>This week in the stack</h3></section>
+    <p class="foot" id="foot"></p>
+  </div>
+  <div id="detail" hidden></div>
+</aside>
+<main>
+  <canvas id="c" tabindex="0" aria-label="3D radar. Drag or use the arrow keys to turn it, click a pin to open a tool. Every tool is also in the list."></canvas>
+  <div id="labels"></div>
+  <p id="hint">Drag to spin, scroll to zoom, click a pin. The shortest pins have no GitHub repo tracked.</p>
+  <p id="visits" hidden></p>
+  <div class="bar" id="cta">
+    <a class="btn" id="flat" href="2d.html">2D radar</a>
+    <a class="btn main" href="https://github.com/nishant7k/ai-stack-radar" target="_blank" rel="noopener">Star on GitHub</a>
+  </div>
+  <div class="bar" id="view">
+    <button class="btn" id="top" type="button" aria-pressed="false">Top view</button>
+    <button class="btn" id="reset" type="button">Reset</button>
+    <button class="btn" id="spin" type="button">Pause</button>
+  </div>
+  <div id="card"></div>
+  <div id="msg" role="status">Loading the radar…</div>
+</main>
+<script src="../../assets/vendor/three-0.149.0.min.js"></script>
+<script>
+{
+// The page reads the same data/radar.json and data/metrics/latest.json as index.html,
+// so a new weekly edition updates it with no extra step.
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const link = u => /^https?:\/\//.test(u || "") ? esc(u) : "#";
+const fmt = n => n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, "") + "M" : n >= 1e3 ? (n / 1e3).toFixed(1).replace(/\.0$/, "") + "k" : String(n);
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const EXPORT = new URLSearchParams(location.search).has("export");
+if (EXPORT) document.body.classList.add("export");
+const ARCHIVED = /\/archive\/[^/]+\/?(index\.html)?$/.test(location.pathname);
+const still = EXPORT || matchMedia("(prefers-reduced-motion: reduce)").matches;
+const STATUS = {new: "New", up: "Moved in", down: "Moved out"};
+
+const getJSON = async p => { const r = await fetch(p, {cache: "no-cache"}); if (!r.ok) throw Error(p); return r.json(); };
+Promise.all([getJSON("data/radar.json"), getJSON("data/metrics/latest.json").catch(() => ({}))])
+  .then(([d, m]) => start(d, m.tools || {}))
+  .catch(e => { console.error(e); $("msg").hidden = false; $("msg").textContent = "The radar data didn't load. Refresh the page to try again."; });
+
+function start(D, M) {
+  const cats = D.categories, cat = Object.fromEntries(cats.map(c => [c.id, c]));
+  const order = Object.fromEntries(cats.map((c, i) => [c.id, i]));
+  const tools = D.tools.map((t, i) => ({...t, i, m: M[t.id] || {}}))
+    .sort((a, b) => order[a.category] - order[b.category] || a.ring - b.ring || a.i - b.i);
+  const byId = Object.fromEntries(tools.map(t => [t.id, t]));
+  const S = {cat: null, ring: null, q: "", tool: null, hover: null, spin: !still};
+  const hit = t => (!S.cat || t.category === S.cat) && (S.ring === null || t.ring === S.ring) &&
+    (!S.q || (t.name + " " + t.description).toLowerCase().includes(S.q));
+  const filtered = () => S.cat || S.ring !== null || S.q;
+  let scene3d = null;
+
+  // ---------- panel ----------
+  const end = new Date(D.updated + "T00:00:00"), from = new Date(end); from.setDate(end.getDate() - 6);
+  const day = (d, o) => d.toLocaleDateString("en-GB", o);
+  $("edition").textContent = `Edition ${D.edition || 1}, ${day(from, {day: "numeric", month: "short"})} to ${day(end, {day: "numeric", month: "short", year: "numeric"})}. ${tools.length} tools in ${cats.length} layers. The higher the tier, the more proven the tool; the taller the pin, the more GitHub stars.`;
+  if (ARCHIVED) $("editions").innerHTML = 'This is an archived edition. <a href="../../">See the latest</a> or <a href="../">all editions</a>.';
+  $("card").innerHTML = `<b>${esc(D.title)}</b><span>${tools.length} tools across the AI agent stack.<br>Edition ${D.edition || 1}, ${day(end, {day: "numeric", month: "long", year: "numeric"})}</span>`;
+  $("rings").innerHTML = D.rings.map((r, i) => `<button type="button" data-ring="${i}" aria-pressed="false">${esc(r.name)}<span>${tools.filter(t => t.ring === i).length} tools</span></button>`).join("");
+  const news = (D.highlights || []).filter(h => h && h.text);
+  $("week").hidden = !news.length;
+  $("week").insertAdjacentHTML("beforeend", news.map(h => `<p>${esc(h.text)}${h.url ? ` <a href="${link(h.url)}" target="_blank" rel="noopener">Source</a>` : ""}</p>`).join(""));
+  const L = D.links || {};
+  $("foot").innerHTML = `By ${esc(D.author)}. <a href="${link(L.newsletter)}" target="_blank" rel="noopener">Newsletter</a>, <a href="${link(L.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>, <a href="${link(L.github)}" target="_blank" rel="noopener">suggest a tool</a>. Ring placement is the author's view and not exhaustive.`;
+
+  const row = t => `<button type="button" class="tool" data-tool="${esc(t.id)}" style="--c:${cat[t.category].color}"><i></i><span>${esc(t.name)}</span>${t.status ? `<span class="badge">${STATUS[t.status]}</span>` : ""}${t.m.stars != null ? `<em>${fmt(t.m.stars)} stars</em>` : ""}</button>`;
+  function drawList() {
+    document.querySelectorAll("#rings button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.ring === S.ring));
+    $("ringNote").textContent = S.ring === null ? "" : D.rings[S.ring].description;
+    const inQ = t => hit({...t, category: S.cat || t.category});
+    if (S.q) {
+      const r = tools.filter(hit);
+      $("list").innerHTML = r.length ? r.map(row).join("") : `<p class="none">No tool matches “${esc($("q").value.trim())}”${S.cat || S.ring !== null ? " in this layer or ring" : ""}.</p>`;
+      return;
+    }
+    $("list").innerHTML = cats.map(c => {
+      const mine = tools.filter(t => t.category === c.id && inQ(t)), open = S.cat === c.id;
+      return `<button type="button" class="layer" data-cat="${esc(c.id)}" aria-expanded="${open}" style="--c:${c.color}"><i></i>${esc(c.name)}<em>${mine.length}</em></button>` +
+        (open ? `<div class="tools">${D.rings.map((r, i) => { const x = mine.filter(t => t.ring === i); return x.length ? `<p>${esc(r.name)}</p>${x.map(row).join("")}` : ""; }).join("")}</div>` : "");
+    }).join("");
+  }
+  function drawDetail() {
+    const t = S.tool; $("browse").hidden = !!t; $("detail").hidden = !t;
+    if (!t) return;
+    const c = cat[t.category], m = t.m, r = D.rings[t.ring], repo = t.github ? "https://github.com/" + t.github : null;
+    const cells = [m.stars != null && ["GitHub stars", m.stars], m.downloads_week != null && ["Downloads a week", m.downloads_week]].filter(Boolean);
+    $("detail").innerHTML = `<button type="button" class="back" data-act="back">← Back to ${S.q ? "results" : S.cat ? "the layer" : "all tools"}</button>
+      <div style="--c:${c.color}"><p class="crumb">${esc(c.name)}</p><h2>${esc(t.name)}</h2>${t.status ? `<p class="badge">${STATUS[t.status]} this edition</p>` : ""}</div>
+      <p class="desc">${esc(t.description)}</p>
+      ${cells.length ? `<dl>${cells.map(([k, v]) => `<div><dt>${k}</dt><dd>${fmt(v)}</dd></div>`).join("")}</dl>` : `<p class="nodata">No public stars or downloads tracked for this one.</p>`}
+      <p class="ringline"><b>${esc(r.name)}.</b> ${esc(r.description)}</p>
+      <div class="acts"><a class="btn main" href="${link(t.url)}" target="_blank" rel="noopener">Open ${esc(t.name)}</a>${repo && t.url.replace(/\/$/, "") !== repo ? `<a class="btn" href="${link(repo)}" target="_blank" rel="noopener">Repo</a>` : ""}</div>
+      <div class="step"><button type="button" data-act="prev">← ${esc(near(-1).name)}</button><button type="button" data-act="next">${esc(near(1).name)} →</button></div>`;
+    $("panel").scrollTop = 0;
+  }
+  function near(d) { const set = tools.filter(hit), pool = set.includes(S.tool) && set.length > 1 ? set : tools; return pool[(pool.indexOf(S.tool) + d + pool.length) % pool.length]; }
+
+  // ---------- actions ----------
+  const setHash = id => { $("flat").href = "2d.html" + (id ? "#" + id : ""); try { history.replaceState(null, "", id ? "#" + id : location.pathname + location.search); } catch (e) {} };
+  function pickTool(t, quiet) { S.tool = t; S.hover = null; if (!quiet) setHash(t && t.id); drawDetail(); scene3d && scene3d.goTo(); }
+  function pickCat(id) { S.cat = S.cat === id ? null : id; S.tool = null; setHash(null); drawList(); drawDetail(); scene3d && scene3d.goTo(); }
+  $("rings").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; S.ring = S.ring === +b.dataset.ring ? null : +b.dataset.ring; drawList(); scene3d && scene3d.wake(); });
+  $("list").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.tool) return pickTool(byId[b.dataset.tool]);
+    const id = b.dataset.cat; pickCat(id); const again = document.querySelector(`#list [data-cat="${id}"]`); again && again.focus({preventScroll: true});
+  });
+  $("list").addEventListener("pointerover", e => { const b = e.target.closest("[data-tool]"); if (e.pointerType === "mouse" && scene3d) { S.hover = b ? byId[b.dataset.tool] : null; scene3d.wake(); } });
+  $("list").addEventListener("pointerleave", () => { S.hover = null; scene3d && scene3d.wake(); });
+  $("q").addEventListener("input", () => { S.q = $("q").value.trim().toLowerCase(); drawList(); scene3d && scene3d.wake(); });
+  $("detail").addEventListener("click", e => {
+    const b = e.target.closest("[data-act]"); if (!b) return; const a = b.dataset.act;
+    if (a === "back") { const id = S.tool.id; pickTool(null); const r = document.querySelector(`#list [data-tool="${id}"]`); (r || $("q")).focus({preventScroll: !r}); }
+    else { pickTool(near(a === "next" ? 1 : -1)); document.querySelector(`#detail [data-act=${a}]`).focus({preventScroll: true}); }
+  });
+  addEventListener("keydown", e => { if (e.key === "Escape" && S.tool) pickTool(null); });
+  const fromHash = () => { let id = ""; try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) {} if (byId[id]) { pickTool(byId[id], true); $("flat").href = "2d.html#" + id; } };
+  addEventListener("hashchange", fromHash);
+
+  drawList();
+  try { scene3d = build(); $("msg").hidden = true; }
+  catch (e) { console.error(e); $("msg").innerHTML = `<span>This browser can't show the 3D view. Use the list, or open the <a href="2d.html">2D radar</a>.</span>`; $("view").hidden = $("hint").hidden = true; }
+  fromHash();
+
+  // ---------- 3D ----------
+  function build() {
+    const T = THREE, canvas = $("c"), box = $("labels");
+    const renderer = new T.WebGLRenderer({canvas, antialias: true, alpha: true});
+    renderer.outputEncoding = T.sRGBEncoding;
+    renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false;
+    const col = h => new T.Color(h).convertSRGBToLinear();
+    const scene = new T.Scene(), camera = new T.PerspectiveCamera(34, 1, .1, 80);
+    scene.add(new T.HemisphereLight(0xdfe9ff, 0x20242e, .75));
+    const sun = new T.DirectionalLight(0xffffff, .95); sun.position.set(-4, 9, 3); sun.castShadow = true;
+    sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, {left: -5, right: 5, top: 5, bottom: -5, far: 20}); sun.shadow.bias = -.0008; sun.shadow.normalBias = .02;
+    const lamp = new T.PointLight(0xffffff, .5); scene.add(sun, lamp);
+
+    // Three stepped tiers: Mainstream is the raised centre, Emerging the low outer ring.
+    const R = [.1, 1.4, 2.65, 3.75], TOP = [1.1, .55, 0], W = Math.PI / 4;
+    const segA = i => i < 4 ? [-Math.PI / 2 - (i + 1) * W, -Math.PI / 2 - i * W] : [-Math.PI / 2 + (i - 4) * W, -Math.PI / 2 + (i - 3) * W];
+    const slabs = [];
+    cats.forEach((c, i) => { const [a0, a1] = segA(i);
+      TOP.forEach((y, r) => {
+        const g = .022, r0 = R[r] + (r ? .012 : 0), r1 = R[r + 1] - .012, s = new T.Shape(); // g keeps an even gap between sectors
+        s.absarc(0, 0, r1, a0 + g / r1, a1 - g / r1, false); s.absarc(0, 0, r0, a1 - g / r0, a0 + g / r0, true);
+        const geo = new T.ExtrudeGeometry(s, {depth: y + .32, curveSegments: 20, bevelThickness: .018, bevelSize: .018, bevelOffset: -.018, bevelSegments: 2});
+        geo.rotateX(Math.PI / 2);
+        const base = col(c.color).lerp(col("#141821"), [.7, .8, .88][r]);
+        const mesh = new T.Mesh(geo, new T.MeshStandardMaterial({color: base, roughness: .62, metalness: .15, emissive: col(c.color), emissiveIntensity: 0}));
+        mesh.position.y = y - .018; mesh.receiveShadow = mesh.castShadow = true; mesh.userData = {cat: c.id, ring: r, base: base.clone(), lit: 1}; scene.add(mesh); slabs.push(mesh);
+      });
+    });
+    const ringLine = (r, o) => { const m = new T.Mesh(new T.RingGeometry(r, r + .012, 128), new T.MeshBasicMaterial({color: 0x7f9cc9, transparent: true, opacity: o, side: T.DoubleSide})); m.rotation.x = -Math.PI / 2; m.position.y = -.33; scene.add(m); };
+    ringLine(4.05, .5); ringLine(5, .22); ringLine(6.1, .12);
+    const tickGeo = new T.BufferGeometry().setFromPoints(Array.from({length: 72}, (_, k) => { const a = k * Math.PI / 36, l = k % 9 ? .08 : .2; return [new T.Vector3(4.12 * Math.cos(a), -.33, 4.12 * Math.sin(a)), new T.Vector3((4.12 + l) * Math.cos(a), -.33, (4.12 + l) * Math.sin(a))]; }).flat());
+    scene.add(new T.LineSegments(tickGeo, new T.LineBasicMaterial({color: 0x7f9cc9, transparent: true, opacity: .55})));
+
+    // Same placement as the 2D radar, so a tool sits in the same spot on both.
+    cats.forEach((c, ci) => { const [a0, a1] = segA(ci);
+      [0, 1, 2].forEach(ri => {
+        const arr = tools.filter(t => t.category === c.id && t.ring === ri); if (!arr.length) return;
+        const lim = [0, 140, 265, 375], rin = lim[ri] + (ri ? 20 : 40), rout = lim[ri + 1] - 20, span = a1 - a0 - .14, rows = [];
+        for (let r = rout; r >= rin - .1; r -= 36) rows.push(r);
+        const cap = rows.map(r => Math.max(1, Math.floor(r * span / 30))), cnt = rows.map(() => 0);
+        for (let n = arr.length; n > 0; n--) { let best = 0, bv = -1; rows.forEach((r, j) => { const v = (cap[j] - cnt[j]) / cap[j]; if (cnt[j] < cap[j] && v > bv) { bv = v; best = j; } }); cnt[best]++; }
+        let k = 0;
+        rows.forEach((r, j) => { for (let q = 0; q < cnt[j]; q++) { const t = arr[k++]; t.a = a0 + .07 + span * (q + .5) / cnt[j] + (j % 2 ? .02 : 0); t.r = r / 100; } });
+      });
+    });
+    const ball = new T.SphereGeometry(.105, 28, 20), stem = new T.CylinderGeometry(.013, .013, 1, 8), halo = new T.TorusGeometry(.17, .012, 8, 40);
+    tools.forEach(t => {
+      const c = cat[t.category].color, h = t.m.stars > 0 ? .32 + clamp((Math.log10(t.m.stars) - 2) / 3.4, 0, 1) * .95 : .2;
+      t.x = t.r * Math.cos(t.a); t.z = t.r * Math.sin(t.a); t.y = TOP[t.ring] + h;
+      t.head = new T.Mesh(ball, new T.MeshStandardMaterial({color: col(c), roughness: .3, metalness: .05, emissive: col(c), emissiveIntensity: .16, transparent: true}));
+      t.head.position.set(t.x, t.y, t.z);
+      t.stem = new T.Mesh(stem, new T.MeshStandardMaterial({color: col(c).lerp(col("#ffffff"), .35), roughness: .5, transparent: true}));
+      t.stem.scale.y = h; t.stem.position.set(t.x, TOP[t.ring] + h / 2, t.z);
+      t.head.castShadow = t.stem.castShadow = true; scene.add(t.head, t.stem);
+      if (t.status) { t.halo = new T.Mesh(halo, new T.MeshBasicMaterial({color: 0xffffff, transparent: true})); t.halo.rotation.x = Math.PI / 2; t.halo.position.copy(t.head.position); scene.add(t.halo); }
+      t.el = document.createElement("span"); t.el.className = "name"; t.el.textContent = t.name; t.el.setAttribute("aria-hidden", "true"); box.append(t.el);
+      t.scale = 1; t.fade = 1;
+    });
+    const sectors = cats.map((c, i) => {
+      const [a0, a1] = segA(i), a = (a0 + a1) / 2, el = document.createElement("button");
+      el.type = "button"; el.className = "sector"; el.style.setProperty("--c", c.color); el.textContent = c.name; el.addEventListener("click", () => pickCat(c.id)); box.append(el);
+      return {el, id: c.id, a, p: new T.Vector3(4.5 * Math.cos(a), -.2, 4.5 * Math.sin(a))};
+    });
+
+    // Radar sweep: a fading fan on each tier, brightest at its leading edge.
+    const sweep = new T.Group(), ARC = .85; scene.add(sweep); sweep.visible = !still;
+    TOP.forEach((y, r) => {
+      const g = new T.RingGeometry(R[r], R[r + 1], 40, 1, 0, ARC), p = g.attributes.position, cs = [];
+      for (let i = 0; i < p.count; i++) { const f = 1 - Math.atan2(p.getY(i), p.getX(i)) / ARC, v = .3 * f * f; cs.push(v * .75, v * .88, v); }
+      g.setAttribute("color", new T.Float32BufferAttribute(cs, 3)); g.rotateX(-Math.PI / 2);
+      const m = new T.Mesh(g, new T.MeshBasicMaterial({vertexColors: true, blending: T.AdditiveBlending, transparent: true, depthWrite: false, side: T.DoubleSide})); m.position.y = y + .012; sweep.add(m);
+    });
+
+    // ---------- camera ----------
+    const TILT = .98, home = -Math.PI / 2 - W * .5 + Math.PI; // opens slightly off-axis
+    const cam = {a: home, p: TILT, d: 14, x: 0, y: .3, z: 0}, aim = {...cam};
+    let vw = 1, vh = 1, fit = 14, zoom = 1, topView = false, sweepA = 0, idle = 0, dirty = 2, last = 0, raf = 0, labelT = 0;
+    const wake = () => { dirty = 3; if (!raf && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); } };
+    const place = () => { const near = S.tool ? .62 : S.cat ? .84 : 1; aim.d = fit * near * zoom; };
+    const turnTo = a => { aim.a = cam.a + Math.atan2(Math.sin(a - cam.a), Math.cos(a - cam.a)); };
+    function goTo() {
+      zoom = 1; aim.p = topView ? .06 : TILT;
+      if (S.tool) { const t = S.tool; turnTo(t.a); aim.x = t.x * .75; aim.z = t.z * .75; aim.y = t.y * .7; }
+      else if (S.cat) { const a = sectors.find(s => s.id === S.cat).a; turnTo(a); aim.x = 1.1 * Math.cos(a); aim.z = 1.1 * Math.sin(a); aim.y = .3; }
+      else { aim.x = aim.z = 0; aim.y = .3; }
+      place(); wake();
+    }
+    const size = () => {
+      vw = canvas.clientWidth; vh = canvas.clientHeight; if (!vw || !vh) return;
+      renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(vw, vh, false);
+      camera.aspect = vw / vh; camera.updateProjectionMatrix();
+      const k = Math.tan(camera.fov * Math.PI / 360); fit = Math.max(4.1 / k, (vw < 600 ? 4.5 : 5.3) / (k * camera.aspect));
+      place(); if (dirty === 2) cam.d = aim.d; wake();
+    };
+
+    const v = new T.Vector3(), project = (x, y, z) => { v.set(x, y, z).project(camera); return [(v.x + 1) / 2 * vw, (1 - v.y) / 2 * vh, v.z]; };
+    function labels() {
+      const taken = [], free = b => !taken.some(o => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]);
+      sectors.forEach(s => {
+        s.w = s.w || s.el.offsetWidth; s.h = s.h || s.el.offsetHeight;
+        const back = clamp(-Math.cos(s.a - cam.a) * 1.6 - .1, 0, 1), k = 1 - back * .06; // far labels rise above the pins
+        const [x, y] = project(s.p.x * k, s.p.y + back * 2.35 * Math.sin(cam.p), s.p.z * k), l = clamp(x - s.w / 2, 4, Math.max(4, vw - s.w - 4)), t = y - s.h / 2;
+        s.el.style.transform = `translate(${l.toFixed(1)}px,${t.toFixed(1)}px)`;
+        const b = [l, t, l + s.w, t + s.h], ok = !S.tool && free(b);
+        s.el.style.visibility = ok ? "" : "hidden"; s.el.classList.toggle("on", S.cat === s.id);
+        if (ok) taken.push(b);
+      });
+      const some = filtered(), max = vw < 600 ? 9 : some ? 34 : 24; let n = 0;
+      tools.forEach(t => {
+        const [x, y, z] = project(t.x, t.y, t.z); t.sx = x; t.sy = y; t.sz = z;
+        const hot = t === S.tool || t === S.hover; t.el.classList.toggle("hot", hot);
+        t.rank = hot ? 1e3 : (hit(t) ? 100 : -1e3) + (S.tool && t.category === S.tool.category ? 40 : 0) + (t.shown ? 25 : 0) + (2 - t.ring) * 4 + Math.log10((t.m.stars || 0) + 1) * 2 - z * 40;
+      });
+      [...tools].sort((a, b) => b.rank - a.rank).forEach(t => {
+        t.w = t.w || t.el.offsetWidth; const hot = t.rank === 1e3, w = hot ? t.el.offsetWidth : t.w, h = hot ? 26 : 20;
+        const l = hot ? clamp(t.sx - w / 2, 4, vw - w - 4) : t.sx - w / 2, y = t.sy - h - (hot ? 20 : 12), b = [l - 2, y, l + w + 2, y + h];
+        t.shown = hot || (t.rank > -500 && n < max && l > 2 && l + w < vw - 2 && y > 2 && t.sy < vh && free(b));
+        if (t.shown) { taken.push(b); n++; }
+        t.el.style.transform = `translate(${l.toFixed(1)}px,${y.toFixed(1)}px)`; t.el.classList.toggle("on", !!t.shown);
+      });
+    }
+
+    function frame(now) {
+      raf = 0; const dt = Math.min(.05, (now - last) / 1000); last = now;
+      const moving = S.spin && !document.hidden;
+      if (moving && !S.tool && !S.cat && !S.hover && !drag && now > idle) aim.a += dt * .11;
+      const e = still ? 1 : 1 - Math.exp(-dt * 5.5); let gap = 0;
+      for (const k in cam) { const d = aim[k] - cam[k]; cam[k] += d * e; gap = Math.max(gap, Math.abs(d)); }
+      camera.position.set(cam.x + cam.d * Math.sin(cam.p) * Math.cos(cam.a), cam.y + cam.d * Math.cos(cam.p), cam.z + cam.d * Math.sin(cam.p) * Math.sin(cam.a));
+      camera.lookAt(cam.x, cam.y, cam.z); lamp.position.copy(camera.position); camera.updateMatrixWorld();
+      if (moving) sweepA = (sweepA + dt * .7) % (2 * Math.PI);
+      sweep.rotation.y = -sweepA; // leading edge at angle sweepA
+      tools.forEach(t => {
+        const hot = t === S.tool || t === S.hover, on = hot || (hit(t) && !S.tool), f = on ? 1 : S.tool && hit(t) ? .5 : .13, s = hot ? 1.7 : 1;
+        const lag = ((sweepA - t.a) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI), glow = sweep.visible && lag < 1.1 ? (1 - lag / 1.1) ** 2 : 0;
+        gap = Math.max(gap, Math.abs(s - t.scale), Math.abs(f - t.fade));
+        t.scale += (s - t.scale) * (still ? 1 : 1 - Math.exp(-dt * 12)); t.fade += (f - t.fade) * (still ? 1 : 1 - Math.exp(-dt * 9));
+        t.head.scale.setScalar(t.scale * (1 + glow * .22)); t.head.material.opacity = t.stem.material.opacity = t.fade;
+        t.head.material.emissiveIntensity = hot ? .6 : .16 + glow * .75; if (t.halo) t.halo.material.opacity = t.fade;
+      });
+      const focus = S.tool ? S.tool.category : S.cat, ring = S.tool ? S.tool.ring : S.ring;
+      slabs.forEach(m => { const u = m.userData, on = (focus || ring !== null) && (!focus || u.cat === focus) && (ring === null || u.ring === ring); m.material.emissiveIntensity += ((on ? .13 : u.cat === overCat ? .06 : 0) - m.material.emissiveIntensity) * (still ? 1 : .15);
+        u.lit += ((focus || ring !== null ? (on ? 1.25 : .38) : 1) - u.lit) * (still ? 1 : .15); m.material.color.copy(u.base).multiplyScalar(u.lit); });
+      labels(); renderer.render(scene, camera);
+      if (EXPORT && dirty <= 1) document.body.dataset.ready = "1";
+      if (gap > .002) dirty = 3; else dirty--;
+      if (moving || dirty > 0) raf = requestAnimationFrame(frame);
+    }
+
+    // ---------- pointer, touch, keys ----------
+    const ray = new T.Raycaster(), pts = new Map(); let drag = null, pinch = 0, overCat = null;
+    const at = e => { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+    const toolAt = (x, y, reach) => {
+      let best = null, bd = reach;
+      tools.forEach(t => { if (!hit(t) && t !== S.tool) return; const d = Math.hypot(t.sx - x, t.sy - y) + t.sz; if (d < bd) { bd = d; best = t; } });
+      return best || tools.find(t => t.shown && Math.abs(t.sx - x) < t.w / 2 && y < t.sy && y > t.sy - 34) || null;
+    };
+    const catAt = (x, y) => { ray.setFromCamera({x: x / vw * 2 - 1, y: 1 - y / vh * 2}, camera); const h = ray.intersectObjects(slabs)[0]; return h ? h.object.userData.cat : null; };
+    const zoomBy = k => { zoom = clamp(zoom * k, .4, 1.5); idle = performance.now() + 5000; place(); wake(); };
+    canvas.addEventListener("pointerdown", e => { canvas.setPointerCapture(e.pointerId); pts.set(e.pointerId, at(e)); drag = {x: e.clientX, y: e.clientY, moved: pts.size > 1}; pinch = 0; });
+    canvas.addEventListener("pointermove", e => {
+      const p = at(e);
+      if (!pts.has(e.pointerId)) {
+        if (e.pointerType !== "mouse") return;
+        const t = toolAt(...p, 18), c = t ? null : catAt(...p);
+        if (t !== S.hover || c !== overCat) { S.hover = t; overCat = c; canvas.classList.toggle("point", !!(t || c)); wake(); }
+        return;
+      }
+      pts.set(e.pointerId, p);
+      if (pts.size === 2) { const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch) zoomBy(pinch / d); pinch = d; return; }
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (!drag.moved && Math.hypot(dx, dy) < 6) return;
+      drag.moved = true; drag.x = e.clientX; drag.y = e.clientY; S.hover = null; canvas.classList.add("drag");
+      aim.a += dx * .0065; aim.p = clamp(aim.p - dy * .005, .06, 1.42); setTop(false); wake();
+    });
+    const up = e => {
+      if (!pts.delete(e.pointerId)) return; canvas.classList.remove("drag"); pinch = 0; idle = performance.now() + 5000;
+      const tap = drag && !drag.moved && e.type === "pointerup"; if (pts.size) { const [q] = pts.values(), r = canvas.getBoundingClientRect(); drag = {x: q[0] + r.left, y: q[1] + r.top, moved: true}; return; }
+      drag = null; if (!tap) return;
+      const p = at(e), t = toolAt(...p, e.pointerType === "mouse" ? 20 : 30);
+      if (t) return pickTool(t);
+      if (S.tool) return pickTool(null);
+      const c = catAt(...p); if (c) pickCat(c); else if (S.cat) pickCat(S.cat);
+    };
+    canvas.addEventListener("pointerup", up); canvas.addEventListener("pointercancel", up);
+    canvas.addEventListener("pointerleave", () => { if (S.hover || overCat) { S.hover = overCat = null; wake(); } });
+    canvas.addEventListener("wheel", e => { e.preventDefault(); zoomBy(Math.exp(clamp(e.deltaY * (e.deltaMode ? 30 : 1), -120, 120) * .0012)); }, {passive: false});
+    canvas.addEventListener("keydown", e => {
+      const k = {ArrowLeft: [-.2, 0], ArrowRight: [.2, 0], ArrowUp: [0, -.12], ArrowDown: [0, .12]}[e.key];
+      if (k) { e.preventDefault(); aim.a += k[0]; aim.p = clamp(aim.p + k[1], .06, 1.42); idle = performance.now() + 5000; setTop(false); wake(); }
+      else if (e.key === "+" || e.key === "=") zoomBy(.88); else if (e.key === "-") zoomBy(1.14);
+    });
+    const setTop = on => { topView = on; $("top").setAttribute("aria-pressed", on); $("top").textContent = on ? "Side view" : "Top view"; };
+    $("top").addEventListener("click", () => { setTop(!topView); aim.p = topView ? .06 : TILT; wake(); });
+    const spinText = () => $("spin").textContent = S.spin ? "Pause" : "Spin";
+    $("spin").addEventListener("click", () => { S.spin = !S.spin; sweep.visible = S.spin || !still; idle = 0; spinText(); wake(); }); spinText();
+    $("reset").addEventListener("click", () => {
+      Object.assign(S, {cat: null, ring: null, q: "", tool: null}); $("q").value = ""; setTop(false); setHash(null); drawList(); drawDetail(); turnTo(home); goTo();
+    });
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) wake(); });
+    document.fonts && document.fonts.ready.then(() => { tools.forEach(t => t.w = 0); sectors.forEach(s => s.w = s.h = 0); wake(); });
+    renderer.shadowMap.needsUpdate = true;
+    const watch = new ResizeObserver(size); watch.observe(canvas); size(); cam.d = aim.d;
+    return {goTo, wake};
+  }
+}
+}
+</script>
+<script>
+// Total visits, from GoatCounter (it can lag by up to 4 hours). The badge stays hidden if
+// the count can't be loaded.
+if (!new URLSearchParams(location.search).has("export"))
+  fetch("https://ai-stack-radar.goatcounter.com/counter/TOTAL.json")
+    .then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(d => {
+      const el = document.getElementById("visits"), n = +String(d.count).replace(/\D/g, "");
+      el.textContent = n.toLocaleString("en-GB") + (n === 1 ? " visit" : " visits");
+      el.hidden = false;
+    })
+    .catch(() => {});
+</script>
+<script data-goatcounter="https://ai-stack-radar.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
