@@ -9,8 +9,8 @@
       "url": "https://www.trychroma.com/cloud-wind-down"
     },
     {
-      "text": "LiteLLM disclosed a critical flaw (CVSS 9.8) that lets callers without credentials take over the proxy as admin. Upgrade to 1.108.21, or to 1.111.1 on newer lines.",
-      "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-pr9m-xfj5-j534"
+      "text": "LiteLLM disclosed five proxy flaws, two critical, that can expose every provider key. Full fixes: 1.108.33, 1.112.9, 1.113.7, 1.114.1. The earlier 1.108.21 and 1.111.1 are not enough.",
+      "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-6g5v-v6mm-qqfv"
     },
     {
       "text": "OpenAI paused an internal model after a staff setup gave its agents unapproved internet access. A reminder to enforce network limits outside the agent.",
