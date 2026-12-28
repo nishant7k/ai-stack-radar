@@ -1,412 +1,403 @@
 {
- "date": "2026-12-21",
+ "date": "2026-12-28",
  "tools": {
   "langchain": {
-   "stars": 151023,
+   "stars": 151288,
    "archived": false,
-   "pushed_at": "2026-12-21T08:40:13Z",
-   "downloads_week": 43351088
+   "pushed_at": "2026-12-28T08:11:20Z",
+   "downloads_week": 41934955
   },
   "langgraph": {
-   "stars": 46595,
+   "stars": 46908,
    "archived": false,
-   "pushed_at": "2026-12-20T00:27:00Z",
-   "downloads_week": 15109045
+   "pushed_at": "2026-12-27T12:17:30Z",
+   "downloads_week": 13882248
   },
   "crewai": {
-   "stars": 62096,
+   "stars": 62336,
    "archived": false,
-   "pushed_at": "2026-12-21T10:31:42Z",
-   "downloads_week": 601404
+   "pushed_at": "2026-12-28T10:31:17Z",
+   "downloads_week": 619215
   },
   "llamaindex": {
-   "stars": 53321,
+   "stars": 53416,
    "archived": false,
-   "pushed_at": "2026-12-17T19:18:34Z",
-   "downloads_week": 378044
+   "pushed_at": "2026-12-22T22:04:05Z",
+   "downloads_week": 284006
   },
   "openai-agents-sdk": {
-   "stars": 31451,
+   "stars": 31625,
    "archived": false,
-   "pushed_at": "2026-12-21T12:23:46Z",
-   "downloads_week": 4033001
+   "pushed_at": "2026-12-28T07:02:36Z",
+   "downloads_week": 3636705
   },
   "ms-agent-framework": {
-   "stars": 445,
+   "stars": 530,
    "archived": false,
-   "pushed_at": "2026-12-21T05:27:35Z",
-   "downloads_week": 33487
+   "pushed_at": "2026-12-27T14:35:39Z",
+   "downloads_week": 20428
   },
   "google-adk": {
-   "stars": 22766,
+   "stars": 22863,
    "archived": false,
-   "pushed_at": "2026-12-21T02:55:46Z",
-   "downloads_week": 2920857
+   "pushed_at": "2026-12-27T10:24:44Z",
+   "downloads_week": 2459110
   },
   "pydantic-ai": {
-   "stars": 21847,
+   "stars": 21985,
    "archived": false,
-   "pushed_at": "2026-12-21T12:22:30Z",
-   "downloads_week": 1551981
+   "pushed_at": "2026-12-28T13:42:40Z",
+   "downloads_week": 1242554
   },
   "claude-agent-sdk": {
-   "stars": 8833,
+   "stars": 8894,
    "archived": false,
-   "pushed_at": "2026-12-18T21:18:43Z",
-   "downloads_week": 9366383
+   "pushed_at": "2026-12-24T04:39:45Z",
+   "downloads_week": 8638979
   },
   "deep-agents": {
-   "stars": 32139,
+   "stars": 32286,
    "archived": false,
-   "pushed_at": "2026-12-21T10:57:31Z",
-   "downloads_week": 3054987
+   "pushed_at": "2026-12-28T13:24:36Z",
+   "downloads_week": 2732965
   },
   "aws-strands": {
-   "stars": 9551,
+   "stars": 9580,
    "archived": false,
-   "pushed_at": "2026-12-21T08:01:48Z",
-   "downloads_week": 9078840
+   "pushed_at": "2026-12-28T07:56:29Z",
+   "downloads_week": 8846341
   },
   "mastra": {
-   "stars": 30322,
+   "stars": 30402,
    "archived": false,
-   "pushed_at": "2026-12-21T12:21:42Z",
-   "downloads_week": 3752299
+   "pushed_at": "2026-12-28T13:38:40Z",
+   "downloads_week": 3665451
   },
   "agno": {
-   "stars": 43571,
+   "stars": 43647,
    "archived": false,
-   "pushed_at": "2026-12-21T11:04:09Z",
-   "downloads_week": 708412
+   "pushed_at": "2026-12-28T13:36:10Z",
+   "downloads_week": 647852
   },
   "pgvector": {
-   "stars": 24078,
+   "stars": 24139,
    "archived": false,
-   "pushed_at": "2026-12-20T01:18:18Z",
-   "downloads_week": 10680724
+   "pushed_at": "2026-12-26T17:40:43Z",
+   "downloads_week": 9556909
   },
   "pinecone": {
-   "downloads_week": 1242853
+   "downloads_week": 1186994
   },
   "azure-ai-search": {
-   "downloads_week": 1624148
+   "downloads_week": 1443196
   },
   "elasticsearch": {
-   "stars": 79629,
+   "stars": 79681,
    "archived": false,
-   "pushed_at": "2026-12-21T12:23:38Z",
-   "downloads_week": 7434827
+   "pushed_at": "2026-12-28T13:42:36Z",
+   "downloads_week": 6487373
   },
   "qdrant": {
-   "stars": 36121,
+   "stars": 36209,
    "archived": false,
-   "pushed_at": "2026-12-21T12:09:41Z",
-   "downloads_week": 4065938
+   "pushed_at": "2026-12-28T12:44:26Z",
+   "downloads_week": 4349889
   },
   "weaviate": {
-   "stars": 17003,
+   "stars": 17023,
    "archived": false,
-   "pushed_at": "2026-12-21T06:13:51Z",
-   "downloads_week": 1120747
+   "pushed_at": "2026-12-28T13:39:32Z",
+   "downloads_week": 1169022
   },
   "milvus": {
-   "stars": 46921,
+   "stars": 46963,
    "archived": false,
-   "pushed_at": "2026-12-21T12:02:27Z",
-   "downloads_week": 825075
+   "pushed_at": "2026-12-28T13:24:28Z",
+   "downloads_week": 681824
   },
   "chroma": {
-   "stars": 29925,
+   "stars": 29969,
    "archived": false,
-   "pushed_at": "2026-12-18T21:07:57Z",
-   "downloads_week": 1454261
+   "pushed_at": "2026-12-25T21:08:18Z",
+   "downloads_week": 1453047
   },
   "haystack": {
-   "stars": 27294,
+   "stars": 27338,
    "archived": false,
-   "pushed_at": "2026-12-21T11:08:25Z",
-   "downloads_week": 142909
+   "pushed_at": "2026-12-28T13:01:06Z",
+   "downloads_week": 141910
   },
   "graphrag": {
-   "stars": 37165,
+   "stars": 37551,
    "archived": false,
-   "pushed_at": "2026-12-21T00:48:42Z",
-   "downloads_week": 8355
+   "pushed_at": "2026-12-28T00:58:55Z",
+   "downloads_week": 10180
   },
   "lancedb": {
-   "stars": 12118,
+   "stars": 12163,
    "archived": false,
-   "pushed_at": "2026-12-21T12:16:51Z",
-   "downloads_week": 1288924
+   "pushed_at": "2026-12-28T11:20:25Z",
+   "downloads_week": 1146092
   },
   "docling": {
-   "stars": 72235,
+   "stars": 72530,
    "archived": false,
-   "pushed_at": "2026-12-21T07:30:43Z",
-   "downloads_week": 1066514
+   "pushed_at": "2026-12-27T12:44:27Z",
+   "downloads_week": 1164174
   },
   "turbopuffer": {
-   "downloads_week": 1716912
+   "downloads_week": 1361375
   },
   "langsmith": {
    "stars": 1089,
    "archived": true,
    "pushed_at": "2026-10-16T17:24:02Z",
-   "downloads_week": 23903644
+   "downloads_week": 21153582
   },
   "mlflow": {
-   "stars": 29316,
+   "stars": 30708,
    "archived": false,
-   "pushed_at": "2026-12-21T12:07:32Z",
-   "downloads_week": 4812361
+   "pushed_at": "2026-12-28T13:27:27Z",
+   "downloads_week": 4116664
   },
   "w-b-weave": {
-   "stars": 1155,
+   "stars": 1159,
    "archived": false,
-   "pushed_at": "2026-12-19T01:32:30Z",
-   "downloads_week": 260493
+   "pushed_at": "2026-12-23T18:17:46Z",
+   "downloads_week": 147532
   },
   "langfuse": {
-   "stars": 38880,
+   "stars": 39143,
    "archived": false,
-   "pushed_at": "2026-12-21T12:24:54Z",
-   "downloads_week": 8254548
+   "pushed_at": "2026-12-28T13:41:00Z",
+   "downloads_week": 7042791
   },
   "arize-phoenix": {
-   "stars": 12748,
+   "stars": 12843,
    "archived": false,
-   "pushed_at": "2026-12-21T12:09:10Z",
-   "downloads_week": 144499
+   "pushed_at": "2026-12-28T13:23:19Z",
+   "downloads_week": 97084
   },
   "braintrust": {
-   "downloads_week": 1819507
+   "downloads_week": 1311912
   },
   "ragas": {
-   "stars": 16656,
+   "stars": 16712,
    "archived": false,
    "pushed_at": "2026-11-14T03:06:20Z",
-   "downloads_week": 344005
+   "downloads_week": 259532
   },
   "deepeval": {
-   "stars": 20374,
+   "stars": 20523,
    "archived": false,
-   "pushed_at": "2026-12-21T08:12:12Z",
-   "downloads_week": 851900
+   "pushed_at": "2026-12-27T05:54:08Z",
+   "downloads_week": 732407
   },
   "promptfoo": {
-   "stars": 28685,
+   "stars": 28948,
    "archived": false,
-   "pushed_at": "2026-12-21T06:11:33Z",
-   "downloads_week": 1156714
+   "pushed_at": "2026-12-28T13:42:39Z",
+   "downloads_week": 1103837
   },
   "opik": {
-   "stars": 23686,
+   "stars": 23739,
    "archived": false,
-   "pushed_at": "2026-12-21T12:21:50Z",
-   "downloads_week": 515681
+   "pushed_at": "2026-12-28T13:42:35Z",
+   "downloads_week": 629088
   },
   "inspect-ai": {
-   "stars": 3597,
+   "stars": 3693,
    "archived": false,
-   "pushed_at": "2026-12-21T11:51:24Z",
-   "downloads_week": 781376
+   "pushed_at": "2026-12-28T13:36:13Z",
+   "downloads_week": 640183
   },
   "mcp": {
-   "stars": 9982,
+   "stars": 10030,
    "archived": false,
-   "pushed_at": "2026-12-21T08:07:22Z",
-   "downloads_week": 97314797
+   "pushed_at": "2026-12-28T08:08:10Z",
+   "downloads_week": 105896260
   },
   "a2a": {
-   "stars": 27030,
+   "stars": 27104,
    "archived": false,
    "pushed_at": "2026-12-16T11:10:35Z",
-   "downloads_week": 3686504
+   "downloads_week": 3309902
   },
   "agents-md": {
-   "stars": 26151,
+   "stars": 26252,
    "archived": false,
    "pushed_at": "2026-09-10T18:46:16Z"
   },
   "ag-ui": {
-   "stars": 23624,
+   "stars": 24052,
    "archived": false,
-   "pushed_at": "2026-12-21T12:10:31Z",
-   "downloads_week": 9991570
+   "pushed_at": "2026-12-26T18:45:53Z",
+   "downloads_week": 9012012
   },
   "ap2-payments": {
-   "stars": 3307,
+   "stars": 3312,
    "archived": false,
    "pushed_at": "2026-06-17T01:24:46Z"
   },
   "llms-txt": {
-   "stars": 2748,
+   "stars": 2756,
    "archived": false,
    "pushed_at": "2026-12-21T05:02:25Z"
   },
   "ollama": {
-   "stars": 190928,
+   "stars": 191699,
    "archived": false,
-   "pushed_at": "2026-12-21T08:58:51Z",
-   "downloads_week": 3145328
+   "pushed_at": "2026-12-28T08:47:12Z",
+   "downloads_week": 2894893
   },
   "vllm": {
-   "stars": 99255,
+   "stars": 99760,
    "archived": false,
-   "pushed_at": "2026-12-21T12:23:42Z",
-   "downloads_week": 654732
+   "pushed_at": "2026-12-28T13:39:23Z",
+   "downloads_week": 718343
   },
   "litellm": {
-   "stars": 65435,
+   "stars": 66283,
    "archived": false,
-   "pushed_at": "2026-12-21T12:25:07Z",
-   "downloads_week": 31430793
+   "pushed_at": "2026-12-28T13:29:43Z",
+   "downloads_week": 30327272
   },
   "llama-cpp": {
-   "stars": 140063,
+   "stars": 141044,
    "archived": false,
-   "pushed_at": "2026-12-21T12:18:05Z"
+   "pushed_at": "2026-12-28T13:41:25Z"
   },
   "sglang": {
-   "stars": 40072,
+   "stars": 40266,
    "archived": false,
-   "pushed_at": "2026-12-21T12:15:31Z",
-   "downloads_week": 249293
+   "pushed_at": "2026-12-28T13:44:49Z",
+   "downloads_week": 122082
   },
   "portkey": {
-   "stars": 13538,
+   "stars": 13574,
    "archived": false,
    "pushed_at": "2026-11-20T03:19:48Z",
-   "downloads_week": 2599
+   "downloads_week": 3243
   },
   "kong-ai-gateway": {
-   "stars": 44526,
+   "stars": 44567,
    "archived": false,
-   "pushed_at": "2026-12-15T15:04:06Z"
+   "pushed_at": "2026-12-25T07:17:52Z"
   },
   "temporal": {
-   "stars": 25197,
+   "stars": 25318,
    "archived": false,
-   "pushed_at": "2026-12-21T12:07:34Z",
-   "downloads_week": 12914508
+   "pushed_at": "2026-12-28T04:47:28Z",
+   "downloads_week": 11103689
   },
   "playwright": {
-   "stars": 103037,
+   "stars": 103692,
    "archived": false,
-   "pushed_at": "2026-12-21T11:20:06Z",
-   "downloads_week": 200605696
+   "pushed_at": "2026-12-28T10:06:06Z",
+   "downloads_week": 202337390
   },
   "mem0": {
-   "stars": 70780,
+   "stars": 71080,
    "archived": false,
    "pushed_at": "2026-12-16T11:30:24Z",
-   "downloads_week": 561579
+   "downloads_week": 653514
   },
   "zep-graphiti": {
-   "stars": 33724,
+   "stars": 33989,
    "archived": false,
-   "pushed_at": "2026-12-21T10:05:45Z",
-   "downloads_week": 263025
+   "pushed_at": "2026-12-28T13:37:05Z",
+   "downloads_week": 418831
   },
   "letta": {
-   "stars": 25792,
+   "stars": 25850,
    "archived": false,
    "pushed_at": "2026-10-18T22:28:04Z",
-   "downloads_week": 2868
+   "downloads_week": 1992
   },
   "e2b": {
-   "stars": 15317,
+   "stars": 15405,
    "archived": false,
-   "pushed_at": "2026-12-21T07:16:53Z",
-   "downloads_week": 2766323
+   "pushed_at": "2026-12-28T07:25:18Z",
+   "downloads_week": 2658165
   },
   "modal": {
    "stars": 546,
    "archived": false,
-   "pushed_at": "2026-12-21T12:18:52Z",
-   "downloads_week": 10685237
+   "pushed_at": "2026-12-28T00:39:44Z",
+   "downloads_week": 8633075
   },
   "browserbase": {
-   "downloads_week": 632217
+   "downloads_week": 652499
   },
   "daytona": {
-   "stars": 71093,
-   "archived": true,
-   "pushed_at": "2026-07-24T07:12:07Z",
-   "downloads_week": 1999039
+   "downloads_week": 1959047
   },
   "browser-use": {
-   "stars": 124027,
+   "stars": 124557,
    "archived": false,
-   "pushed_at": "2026-12-21T11:25:57Z",
-   "downloads_week": 1725852
+   "pushed_at": "2026-12-28T11:26:04Z",
+   "downloads_week": 1254953
   },
   "azure-content-safety": {
-   "downloads_week": 365323
+   "downloads_week": 324180
   },
   "presidio": {
-   "stars": 12432,
+   "stars": 12875,
    "archived": false,
-   "pushed_at": "2026-12-21T12:20:34Z",
-   "downloads_week": 1757169
+   "pushed_at": "2026-12-27T04:27:47Z",
+   "downloads_week": 1506719
   },
   "nemo-guardrails": {
-   "stars": 7739,
+   "stars": 7890,
    "archived": false,
-   "pushed_at": "2026-12-18T22:51:16Z",
-   "downloads_week": 106774
+   "pushed_at": "2026-12-22T11:24:54Z",
+   "downloads_week": 82998
   },
   "guardrails-ai": {
-   "stars": 7704,
+   "stars": 7726,
    "archived": false,
-   "pushed_at": "2026-12-15T17:22:52Z",
-   "downloads_week": 19677
+   "pushed_at": "2026-12-22T17:23:13Z",
+   "downloads_week": 15358
   },
   "llama-guard": {
-   "stars": 4535,
+   "stars": 4546,
    "archived": false,
-   "pushed_at": "2026-12-08T14:31:11Z"
+   "pushed_at": "2026-12-23T05:50:04Z"
   },
   "pyrit": {
-   "stars": 133,
-   "archived": true,
-   "pushed_at": "2026-03-25T01:18:52Z",
-   "downloads_week": 23658
+   "stars": 5468,
+   "archived": false,
+   "pushed_at": "2026-12-28T12:33:22Z",
+   "downloads_week": 19237
   },
   "garak": {
-   "stars": 11255,
+   "stars": 13581,
    "archived": false,
-   "pushed_at": "2026-12-17T23:44:45Z",
-   "downloads_week": 39759
+   "pushed_at": "2026-12-22T20:49:28Z",
+   "downloads_week": 35466
   },
   "n8n": {
-   "stars": 214829,
+   "stars": 215819,
    "archived": false,
-   "pushed_at": "2026-12-21T12:25:46Z",
-   "downloads_week": 188207
+   "pushed_at": "2026-12-28T13:43:44Z",
+   "downloads_week": 229990
   },
   "dify": {
-   "stars": 163450,
+   "stars": 163868,
    "archived": false,
-   "pushed_at": "2026-12-21T12:22:50Z"
+   "pushed_at": "2026-12-28T13:02:12Z"
   },
   "langflow": {
-   "stars": 157405,
+   "stars": 157566,
    "archived": false,
-   "pushed_at": "2026-12-21T12:20:56Z",
-   "downloads_week": 10914
-  },
-  "flowise": {
-   "stars": 55626,
-   "archived": true,
-   "pushed_at": "2026-08-13T12:38:19Z",
-   "downloads_week": 6771
+   "pushed_at": "2026-12-28T13:06:53Z",
+   "downloads_week": 8040
   },
   "vercel-eve": {
-   "stars": 6304,
+   "stars": 6332,
    "archived": false,
-   "pushed_at": "2026-12-21T10:17:21Z",
-   "downloads_week": 2165891
+   "pushed_at": "2026-12-28T13:11:41Z",
+   "downloads_week": 1979783
   }
  }
 }
